@@ -1,0 +1,443 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}jojogeek weblog{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block nav_home_class %}active{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="container">
+
+    <!-- INTRO -->
+    <section class="intro">
+
+        <div>
+            <div class="eyebrow">ROOT / ABOUT ME</div>
+
+            <h1>
+                The human<br>
+                behind the <span>pixels.</span>
+            </h1>
+
+            <p class="intro-text">
+                Hi, I'm <strong>Maryam</strong>. A curious mind with too many
+                interests, too many browser tabs, and a tendency to turn
+                random thoughts into entire projects.
+                This is my little corner of the internet.
+            </p>
+
+            <div class="intro-links">
+                <a href="#my-story" class="primary-btn">GET TO KNOW ME ↓</a>
+                <a href="#contact" class="secondary-btn">SAY HELLO ↗</a>
+            </div>
+        </div>
+
+        <div class="character-wrap">
+            <div class="character-card">
+                <div class="character-screen">
+
+                    <div class="pixel-scene">
+                        <div class="sun"></div>
+                        <div class="cloud">☁</div>
+
+                        <div class="pixel-person">
+                            <div class="hair"></div>
+                            <div class="face"></div>
+                            <div class="body"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="character-caption">
+                    <strong>PLAYER_001</strong>
+                    <span>currently existing ✦</span>
+                </div>
+            </div>
+
+            <div class="floating-note">
+                <span>STATUS</span>
+                curious & caffeinated
+            </div>
+        </div>
+
+    </section>
+
+    <!-- STATUS BAR -->
+    <section class="status-bar">
+
+        <div class="status-item">
+            <span>CLASS</span>
+            <strong>Curious human</strong>
+        </div>
+
+        <div class="status-item">
+            <span>CURRENT LEVEL</span>
+            <strong>Still learning</strong>
+        </div>
+
+        <div class="status-item">
+            <span>MAIN QUEST</span>
+            <strong>Make things</strong>
+        </div>
+
+        <div class="status-item">
+            <span>INVENTORY</span>
+            <strong>Ideas × 999</strong>
+        </div>
+
+    </section>
+
+    <!-- MY STORY -->
+    <section class="section" id="my-story">
+
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">01 / THE BACKSTORY</div>
+                <h2>So, who am I?</h2>
+            </div>
+            <span class="section-note">a very short introduction to a long story</span>
+        </div>
+
+        <div class="story-grid">
+
+            <div class="story-card">
+
+                <p>
+                    I'm someone who is endlessly interested in how things work.
+                    I like understanding systems, building things from scratch,
+                    exploring ideas, and occasionally getting distracted by
+                    something completely unrelated.
+                </p>
+
+                <p>
+                    Technology is a big part of my world, but I'm not interested
+                    in technology just for technology's sake. I love the
+                    intersection of <strong>logic, creativity, design, and
+                    human experience.</strong>
+                </p>
+
+                <p>
+                    I enjoy learning, experimenting, making little projects,
+                    collecting thoughts, and asking questions that probably
+                    have much longer answers than necessary.
+                </p>
+
+                <p>
+                    This website is where all those pieces get to coexist.
+                    No strict theme. No perfect aesthetic. Just a growing
+                    collection of things that make me, well, me.
+                </p>
+
+            </div>
+
+            <div class="story-sticker">
+                <div class="emoji">🪴 ✦</div>
+
+                <blockquote>
+                    "A work in progress, and quite happy about it."
+                </blockquote>
+
+                <span>PERSONAL PHILOSOPHY.EXE</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="section">
+
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">02 / THINGS I LIKE</div>
+                <h2>My little universe.</h2>
+            </div>
+            <span class="section-note">a few things occupying my brain</span>
+        </div>
+
+        <div class="interest-grid">
+
+            <div class="interest">
+                <div class="emoji">💻</div>
+                <h3>TECH & CODE</h3>
+                <p>Building things, solving problems, and exploring how the digital world works.</p>
+            </div>
+
+            <div class="interest">
+                <div class="emoji">🎨</div>
+                <h3>DESIGN</h3>
+                <p>Interfaces, visual experiments, colors, tiny details, and good typography.</p>
+            </div>
+
+            <div class="interest">
+                <div class="emoji">🧠</div>
+                <h3>LEARNING</h3>
+                <p>New ideas, complicated concepts, and falling down interesting rabbit holes.</p>
+            </div>
+
+            <div class="interest">
+                <div class="emoji">📚</div>
+                <h3>THOUGHTS</h3>
+                <p>Writing things down before they disappear into the void of my memory.</p>
+            </div>
+
+            <div class="interest">
+                <div class="emoji">🌍</div>
+                <h3>THE WORLD</h3>
+                <p>People, places, stories, cultures, and the strange things in between.</p>
+            </div>
+
+            <div class="interest">
+                <div class="emoji">✨</div>
+                <h3>RANDOMNESS</h3>
+                <p>Unplanned adventures, unusual ideas, and things that make absolutely no sense.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CURRENTLY -->
+    <section class="section">
+
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">03 / RIGHT NOW</div>
+                <h2>What's happening lately?</h2>
+            </div>
+            <span class="section-note">live from my brain</span>
+        </div>
+
+        <div class="current-grid">
+
+            <div class="current-card">
+                <h3>CURRENTLY EXPLORING</h3>
+
+                <ul class="current-list">
+                    <li><span>⌘</span> Web development</li>
+                    <li><span>◈</span> Artificial intelligence</li>
+                    <li><span>✿</span> Creative web design</li>
+                    <li><span>▣</span> Building personal projects</li>
+                </ul>
+            </div>
+
+            <div class="current-card">
+                <h3>RECENTLY OBSESSED WITH</h3>
+
+                <ul class="current-list">
+                    <li><span>🎮</span> Pixel art aesthetics</li>
+                    <li><span>☕</span> Cozy internet corners</li>
+                    <li><span>📖</span> Collecting random ideas</li>
+                    <li><span>🌙</span> Late-night thinking</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section">
+
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">04 / THE JOURNEY</div>
+                <h2>A little timeline.</h2>
+            </div>
+            <span class="section-note">not a résumé, just some chapters</span>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-date">CHAPTER 01 / THE BEGINNING</div>
+                <h3>Curiosity took over</h3>
+                <p>
+                    Started exploring technology, asking questions, and
+                    discovering how much there is to learn.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">CHAPTER 02 / EXPERIMENTATION</div>
+                <h3>Making things instead of just imagining them</h3>
+                <p>
+                    Small projects, new skills, failed attempts, and
+                    plenty of lessons along the way.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">CHAPTER 03 / CURRENTLY LOADING</div>
+                <h3>Building my own little universe</h3>
+                <p>
+                    Exploring new ideas, creating things, and documenting
+                    the journey one post at a time.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QUIRKS -->
+    <section class="section">
+
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">05 / HUMAN DETAILS</div>
+                <h2>Some very important facts.</h2>
+            </div>
+            <span class="section-note">scientifically questionable</span>
+        </div>
+
+        <div class="quirks">
+
+            <div class="quirk">
+                <span>🗂️</span>
+                Has a folder for organizing other folders.
+            </div>
+
+            <div class="quirk">
+                <span>🧩</span>
+                Loves understanding how things fit together.
+            </div>
+
+            <div class="quirk">
+                <span>🌙</span>
+                Best ideas appear at inconvenient hours.
+            </div>
+
+            <div class="quirk">
+                <span>🔍</span>
+                Can turn one small question into a research project.
+            </div>
+
+            <div class="quirk">
+                <span>💡</span>
+                Has approximately 47 unfinished ideas.
+            </div>
+
+            <div class="quirk">
+                <span>☕</span>
+                Believes a good workspace improves everything.
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+
+    <div class="section-kicker">06 / OPEN THE COMMUNICATION PORTAL</div>
+
+    <h2>Well, that's a little bit about me.</h2>
+
+    <p>
+        Have an interesting idea, want to collaborate, or just feel like
+        saying hello? My little internet door is open.
+    </p>
+
+    <div class="contact-links">
+        <a href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">
+            ✈ TELEGRAM
+        </a>
+
+        <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener">
+            ⌘ GITHUB
+        </a>
+
+        <a href="https://www.linkedin.com/in/YOUR_USERNAME/" target="_blank" rel="noopener">
+            ◈ LINKEDIN
+        </a>
+
+        <a href="mailto:YOUR_EMAIL@example.com">
+            ✉ EMAIL
+        </a>
+    </div>
+
+    <button class="message-trigger" id="openMessageForm">
+        SEND ME A MESSAGE ↗
+    </button>
+
+    <!-- EMAIL FORM MODAL -->
+    <div class="message-overlay" id="messageOverlay">
+
+        <div class="message-modal">
+
+            <button class="close-modal" id="closeMessageForm" aria-label="Close">
+                ×
+            </button>
+
+            <div class="modal-kicker">INCOMING TRANSMISSION ✦</div>
+
+            <h3>Let's talk.</h3>
+
+            <p class="modal-description">
+                Leave a little message in my inbox.
+            </p>
+
+            <form id="emailForm">
+
+                <label for="senderName">YOUR NAME</label>
+                <input
+                    type="text"
+                    id="senderName"
+                    placeholder="What should I call you?"
+                    required
+                >
+
+                <label for="senderEmail">YOUR EMAIL</label>
+                <input
+                    type="email"
+                    id="senderEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <label for="emailSubject">SUBJECT</label>
+                <input
+                    type="text"
+                    id="emailSubject"
+                    placeholder="What's this about?"
+                    required
+                >
+
+                <label for="emailMessage">YOUR MESSAGE</label>
+                <textarea
+                    id="emailMessage"
+                    placeholder="Write something..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="send-email-btn">
+                    SEND TRANSMISSION ↗
+                </button>
+
+                <div class="form-hint">
+                    Your message will open in your default email application.
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}

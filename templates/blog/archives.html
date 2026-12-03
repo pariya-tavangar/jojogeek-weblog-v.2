@@ -1,0 +1,269 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}jojogeek weblog{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block nav_home_class %}active{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/archives.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<main class="wrapper">
+
+    <!-- PAGE INTRO -->
+
+    <section class="page-intro">
+        <div>
+            <div class="eyebrow">
+                ROOT / BLOG
+            </div>
+
+            <h1>
+                The <span>thought</span><br>
+                collection.
+            </h1>
+
+            <p>
+                Welcome to the part of my brain that actually
+                made it onto paper. Ideas, experiments, observations
+                and occasional intellectual chaos.
+            </p>
+        </div>
+
+        <div class="archive-info">
+            <div>FILES: <strong id="totalPosts">06</strong></div>
+            <div>STATUS: <strong>OPEN</strong></div>
+            <div>ACCESS: <strong>PUBLIC</strong></div>
+            <div>MOOD: <strong>CURIOUS ✦</strong></div>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTICLE -->
+
+    <section class="featured">
+        <div class="featured-art">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+                 alt="Creative workspace">
+            <span class="featured-tag small">★ EDITOR'S PICK</span>
+        </div>
+
+        <div class="featured-body">
+            <div class="meta">FEATURED / 01 DEC 2026 / 7 MIN READ</div>
+
+            <h2>The internet used to feel like a place. I miss that.</h2>
+
+            <p>
+                Personal websites, weird little blogs, handmade
+                corners of the web. Somewhere along the way,
+                the internet became a shopping mall.
+                I want my little corner back.
+            </p>
+
+            <a href="post_detail.html" class="read">[ ENTER ARTICLE ] →</a>
+        </div>
+    </section>
+
+    <!-- ARCHIVE -->
+
+    <section id="archive">
+
+        <div class="archive-title">THE ARCHIVE</div>
+        <div class="archive-subtitle">
+            Browse the collection. Get lost if necessary.
+        </div>
+
+        <div class="toolbar">
+            <input
+                type="search"
+                class="search"
+                id="search"
+                placeholder="⌕ Search the archives..."
+            >
+
+            <select class="sort" id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="az">A - Z</option>
+            </select>
+
+            <div class="view-buttons">
+                <button class="active" id="gridBtn">▦</button>
+                <button id="listBtn">☰</button>
+            </div>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="category active" data-category="all">ALL FILES</button>
+            <button class="category" data-category="technology">TECH</button>
+            <button class="category" data-category="personal">PERSONAL</button>
+            <button class="category" data-category="creativity">CREATIVITY</button>
+            <button class="category" data-category="philosophy">THOUGHTS</button>
+            <button class="category" data-category="learning">LEARNING</button>
+        </div>
+
+        <div class="posts" id="posts">
+
+            <!-- POST 1 -->
+            <article class="post-card"
+                data-category="technology"
+                data-date="20261201">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="Technology">
+                    <span class="post-number">FILE_001</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">TECHNOLOGY</div>
+                    <h3>Building things is my favorite form of thinking.</h3>
+                    <p>On creating, experimenting and making ideas real.</p>
+
+                    <div class="post-footer">
+                        <span>DEC 01 / 6 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POST 2 -->
+            <article class="post-card"
+                data-category="personal"
+                data-date="20261128">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700" alt="Sunrise">
+                    <span class="post-number">FILE_002</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">PERSONAL</div>
+                    <h3>Things I think about at 2 AM.</h3>
+                    <p>A collection of thoughts that refuse to sleep.</p>
+
+                    <div class="post-footer">
+                        <span>NOV 28 / 4 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POST 3 -->
+            <article class="post-card"
+                data-category="creativity"
+                data-date="20261124">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700" alt="Writing">
+                    <span class="post-number">FILE_003</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">CREATIVITY</div>
+                    <h3>On having too many ideas.</h3>
+                    <p>And the strange art of actually finishing one.</p>
+
+                    <div class="post-footer">
+                        <span>NOV 24 / 5 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POST 4 -->
+            <article class="post-card"
+                data-category="philosophy"
+                data-date="20261119">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700" alt="Stars">
+                    <span class="post-number">FILE_004</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">THOUGHTS</div>
+                    <h3>What does it mean to really know someone?</h3>
+                    <p>On people, perspectives and the invisible things.</p>
+
+                    <div class="post-footer">
+                        <span>NOV 19 / 8 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POST 5 -->
+            <article class="post-card"
+                data-category="learning"
+                data-date="20261112">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" alt="Learning">
+                    <span class="post-number">FILE_005</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">LEARNING</div>
+                    <h3>A beginner's guide to being a beginner.</h3>
+                    <p>Why not knowing things is actually a good place to start.</p>
+
+                    <div class="post-footer">
+                        <span>NOV 12 / 7 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POST 6 -->
+            <article class="post-card"
+                data-category="technology"
+                data-date="20261108">
+
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700" alt="Working">
+                    <span class="post-number">FILE_006</span>
+                </div>
+
+                <div class="post-body">
+                    <div class="post-category">TECHNOLOGY</div>
+                    <h3>My relationship with technology.</h3>
+                    <p>Somewhere between fascination and frustration.</p>
+
+                    <div class="post-footer">
+                        <span>NOV 08 / 5 MIN</span>
+                        <a href="post_detail.html">OPEN →</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="empty" id="empty">
+            <div style="font-size:35px">🕹️</div>
+            <h3>NO FILES FOUND</h3>
+            <p>Try another search. The archives aren't infinite. Yet.</p>
+        </div>
+
+    </section>
+
+    <!-- BOTTOM -->
+
+    <section class="bottom-banner">
+        <div class="small">SIDE QUEST / 007</div>
+        <h2>Curiosity is a<br>perfectly valid hobby.</h2>
+        <p>Take a random trip through my thoughts.</p>
+        <button id="randomPost">🎲 SURPRISE ME</button>
+    </section>
+
+
+
+</main>
+
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/archives.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pixelverse.exe{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block page_css %}{% endblock %}
+</head>
+
+<body>
+<header>
+    <div class="container topbar">
+        <a href="{% url 'blog:home' %}" class="logo">
+            <div class="logo-icon">P</div>
+            <div>
+                <div class="logo-name">JOJOGEEK.IR</div>
+                <div class="logo-sub">A tiny place to share my thoughts</div>
+            </div>
+        </a>
+
+        <nav>
+            <a href="{% url 'blog:home' %}" class="active">HOME</a>
+            <a href="{% url 'blog:archives' %}">BLOG</a>
+            <a href="{% url 'blog:journal' %}">JOURNAL</a>
+            <a href="{% url 'blog:categories' %}">CATEGORIES</a>
+            <a href="{% url 'blog:about' %}">ABOUT</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+        </div>
+    </div>
+</header>
+
+
+
+{% block content %}{% endblock %}
+
+
+
+<footer>
+    <div class="container footer-inner">
+        <span>© 2026 <strong>JOJOGEEK.IR</strong></span>
+        <span>✦ All Rigth Reserved ✦ </span>
+        <a href="{% url 'blog:archives' %}">Explore The Blog →</a>
+    </div>
+</footer>
+
+<script src="{% static 'js/base.js' %}"></script>
+</body>
+</html>
+

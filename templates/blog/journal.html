@@ -1,0 +1,264 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}jojogeek weblog{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block nav_home_class %}active{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/journal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="shell">
+
+    <section class="intro">
+        <div class="eyebrow">ROOT / JOURNAL</div>
+        <h1>DEAR <span>DIARY.</span><br>IT'S ME AGAIN.</h1>
+        <p>
+            A little corner for days worth remembering,
+            thoughts worth keeping and feelings without a proper name.
+        </p>
+        <div class="intro-stamp">PRIVATE<br>ISH ✳</div>
+    </section>
+
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="status-dot"></span>
+            <span>JOURNAL SYSTEM ONLINE</span>
+        </div>
+        <span id="currentDate">LOADING DATE...</span>
+        <span>MOOD: <strong id="currentMood">UNDECIDED</strong></span>
+    </div>
+
+    <div class="journal-layout">
+
+        <!-- MAIN COLUMN -->
+        <section>
+
+            <!-- WRITE ENTRY -->
+            <div class="write-box">
+                <div class="window-bar">
+                    <span>✎ new_entry.txt</span>
+                    <div class="window-controls">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="write-content">
+                    <form id="journalForm">
+
+                        <label for="entryTitle">ENTRY TITLE</label>
+                        <input
+                            type="text"
+                            id="entryTitle"
+                            placeholder="What happened today?"
+                            required
+                        >
+
+                        <label for="entryText">YOUR THOUGHTS</label>
+                        <textarea
+                            id="entryText"
+                            placeholder="Dear diary..."
+                            required
+                        ></textarea>
+
+                        <label for="entryMood">HOW ARE YOU FEELING?</label>
+                        <select id="entryMood">
+                            <option value="🌱 Calm">🌱 Calm</option>
+                            <option value="☀️ Happy">☀️ Happy</option>
+                            <option value="🌧️ Sad">🌧️ Sad</option>
+                            <option value="⚡ Excited">⚡ Excited</option>
+                            <option value="🌪️ Confused">🌪️ Confused</option>
+                            <option value="🌙 Tired">🌙 Tired</option>
+                            <option value="🪐 Weird">🪐 Weird</option>
+                        </select>
+
+                        <div class="write-footer">
+                            <small>✦ This is your little space.</small>
+                            <button type="submit" class="pixel-btn">
+                                SAVE ENTRY ↗
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- ENTRIES -->
+            <div class="entries-heading">
+                <div>
+                    <h2>RECENT ENTRIES</h2>
+                    <p>Little snapshots of a life.</p>
+                </div>
+                <span id="entryCount">03 ENTRIES</span>
+            </div>
+
+            <div id="entriesList">
+
+                <article class="entry">
+                    <div class="entry-date">
+                        <strong>28</strong>
+                        <span>NOV</span>
+                    </div>
+
+                    <div class="entry-body">
+                        <div class="entry-meta">2026 · 09:42 PM · PERSONAL</div>
+                        <h3>A DAY THAT FELT LIKE A MOVIE</h3>
+                        <p>
+                            Nothing extraordinary happened today, and somehow
+                            that was the best part. A quiet afternoon, a good
+                            playlist, and the kind of sunset that makes you
+                            forget to check your phone.
+                        </p>
+
+                        <div class="entry-bottom">
+                            <span class="mood">🌱 Calm</span>
+                            <div class="entry-actions">
+                                <button type="button" class="delete-entry">DELETE</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="entry">
+                    <div class="entry-date" style="background:#b7c1ed">
+                        <strong>25</strong>
+                        <span>NOV</span>
+                    </div>
+
+                    <div class="entry-body">
+                        <div class="entry-meta">2026 · 11:18 PM · THOUGHTS</div>
+                        <h3>WHY DO WE THINK SO MUCH?</h3>
+                        <p>
+                            I started thinking about one tiny thing and somehow
+                            ended up questioning the entire universe. My brain
+                            really needs a shutdown button.
+                        </p>
+
+                        <div class="entry-bottom">
+                            <span class="mood">🌪️ Confused</span>
+                            <div class="entry-actions">
+                                <button type="button" class="delete-entry">DELETE</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="entry">
+                    <div class="entry-date" style="background:#b7d5d9">
+                        <strong>21</strong>
+                        <span>NOV</span>
+                    </div>
+
+                    <div class="entry-body">
+                        <div class="entry-meta">2026 · 07:30 PM · LITTLE THINGS</div>
+                        <h3>THINGS I WANT TO REMEMBER</h3>
+                        <p>
+                            The smell of coffee in the morning. That one song
+                            I played on repeat. A conversation that made me
+                            smile. Small things, but mine.
+                        </p>
+
+                        <div class="entry-bottom">
+                            <span class="mood">☀️ Happy</span>
+                            <div class="entry-actions">
+                                <button type="button" class="delete-entry">DELETE</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                No entries yet. Your diary is waiting for its first little story.
+            </div>
+
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="journal-sidebar">
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">▣ MEMORY CALENDAR</div>
+                <div class="sidebar-content">
+                    <div class="calendar-header">
+                        <span>DECEMBER 2026</span>
+                        <span>✦</span>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <span class="day-name">S</span>
+                        <span class="day-name">M</span>
+                        <span class="day-name">T</span>
+                        <span class="day-name">W</span>
+                        <span class="day-name">T</span>
+                        <span class="day-name">F</span>
+                        <span class="day-name">S</span>
+
+                        <span></span><span></span>
+                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                        <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                        <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                        <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                        <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">♡ MOOD CHECK</div>
+                <div class="sidebar-content">
+                    <p style="margin-bottom:13px;color:var(--muted)">
+                        Pick the weather inside your head.
+                    </p>
+
+                    <div class="mood-list">
+                        <button class="mood-item" data-mood="Happy">☀️<small>Happy</small></button>
+                        <button class="mood-item" data-mood="Calm">🌱<small>Calm</small></button>
+                        <button class="mood-item" data-mood="Sad">🌧️<small>Sad</small></button>
+                        <button class="mood-item" data-mood="Excited">⚡<small>Excited</small></button>
+                        <button class="mood-item" data-mood="Tired">🌙<small>Tired</small></button>
+                        <button class="mood-item" data-mood="Weird">🪐<small>Weird</small></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">▤ JOURNAL STATS</div>
+                <div class="sidebar-content">
+                    <div class="stat-row">
+                        <span>Total entries</span>
+                        <strong id="totalEntries">03</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>This month</span>
+                        <strong id="monthEntries">03</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Current mood</span>
+                        <strong id="sidebarMood">CALM</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>
+                    "Some days are just pages. Not every page needs to be a masterpiece."
+                </p>
+                <span>— A NOTE TO MYSELF</span>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/journal.js' %}" defer></script>
+{% endblock %}

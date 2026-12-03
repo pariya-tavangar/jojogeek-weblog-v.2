@@ -1,0 +1,249 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}jojogeek weblog{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block nav_home_class %}active{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/categories.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<main class="shell">
+
+    <section class="intro">
+       <div class="eyebrow">ROOT / CATEGORIES</div>
+        <h1>EVERYTHING HAS<br>A <span>LITTLE PLACE.</span></h1>
+        <p class="intro-description">
+            A collection of thoughts, obsessions, tiny discoveries
+            and things I apparently couldn't keep to myself.
+        </p>
+        <div class="intro-decoration">✳</div>
+    </section>
+
+    <section class="featured">
+        <div class="featured-content">
+            <div class="featured-label">✦ THE CURRENT OBSESSION</div>
+            <h2>THE ART OF<br>OVERTHINKING</h2>
+            <p>
+                Thoughts that start at 2 AM and somehow become
+                a 1,500-word essay.
+            </p>
+            <a href="blog.html?category=thoughts" class="featured-link">
+                EXPLORE CATEGORY ↗
+            </a>
+        </div>
+
+        <div class="featured-art">
+            <span>🧠</span>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>THE COLLECTION</h2>
+                <p>Pick a little corner of my brain.</p>
+            </div>
+            <p id="categoryCount">09 CATEGORIES</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-wrap">
+                <input
+                    type="search"
+                    id="categorySearch"
+                    placeholder="⌕ Search categories..."
+                    aria-label="Search categories"
+                >
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="personal">Personal</button>
+                <button class="filter-btn" data-filter="creative">Creative</button>
+                <button class="filter-btn" data-filter="digital">Digital</button>
+            </div>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+
+            <a href="blog.html?category=life"
+               class="category-card cat-life"
+               data-group="personal"
+               data-name="life diary everyday">
+                <div class="category-top">
+                    <span class="category-icon">🌷</span>
+                    <span class="category-number">01</span>
+                </div>
+                <div class="category-info">
+                    <h3>LITTLE LIFE</h3>
+                    <p>Everyday moments, personal stories and the beautiful ordinary.</p>
+                    <div class="category-meta">
+                        <span>12 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=thoughts"
+               class="category-card cat-thoughts"
+               data-group="personal"
+               data-name="thoughts ideas philosophy">
+                <div class="category-top">
+                    <span class="category-icon">💭</span>
+                    <span class="category-number">02</span>
+                </div>
+                <div class="category-info">
+                    <h3>INSIDE MY HEAD</h3>
+                    <p>Unfinished thoughts, strange questions and late-night theories.</p>
+                    <div class="category-meta">
+                        <span>08 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=tech"
+               class="category-card cat-tech"
+               data-group="digital"
+               data-name="technology programming coding">
+                <div class="category-top">
+                    <span class="category-icon">💾</span>
+                    <span class="category-number">03</span>
+                </div>
+                <div class="category-info">
+                    <h3>DIGITAL GARDEN</h3>
+                    <p>Code, technology, experiments and things I am building.</p>
+                    <div class="category-meta">
+                        <span>15 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=books"
+               class="category-card cat-books"
+               data-group="creative"
+               data-name="books reading literature">
+                <div class="category-top">
+                    <span class="category-icon">📚</span>
+                    <span class="category-number">04</span>
+                </div>
+                <div class="category-info">
+                    <h3>BOOKSHELF</h3>
+                    <p>Books, quotes, stories and fictional people I care about.</p>
+                    <div class="category-meta">
+                        <span>06 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=travel"
+               class="category-card cat-travel"
+               data-group="personal"
+               data-name="travel places adventures">
+                <div class="category-top">
+                    <span class="category-icon">🗺️</span>
+                    <span class="category-number">05</span>
+                </div>
+                <div class="category-info">
+                    <h3>PLACES & PLACES</h3>
+                    <p>Places I've been, places I dream about and little adventures.</p>
+                    <div class="category-meta">
+                        <span>04 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=creativity"
+               class="category-card cat-creativity"
+               data-group="creative"
+               data-name="creativity art design">
+                <div class="category-top">
+                    <span class="category-icon">🎨</span>
+                    <span class="category-number">06</span>
+                </div>
+                <div class="category-info">
+                    <h3>MADE OF IDEAS</h3>
+                    <p>Design, art, visual experiments and creative rabbit holes.</p>
+                    <div class="category-meta">
+                        <span>09 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=music"
+               class="category-card cat-music"
+               data-group="creative"
+               data-name="music songs playlists">
+                <div class="category-top">
+                    <span class="category-icon">🎧</span>
+                    <span class="category-number">07</span>
+                </div>
+                <div class="category-info">
+                    <h3>NOW PLAYING</h3>
+                    <p>Soundtracks to my life, favorite songs and musical moods.</p>
+                    <div class="category-meta">
+                        <span>11 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=learning"
+               class="category-card cat-learning"
+               data-group="digital"
+               data-name="learning study knowledge">
+                <div class="category-top">
+                    <span class="category-icon">🧩</span>
+                    <span class="category-number">08</span>
+                </div>
+                <div class="category-info">
+                    <h3>LEVELING UP</h3>
+                    <p>Things I'm learning, skills I'm practicing and lessons collected.</p>
+                    <div class="category-meta">
+                        <span>07 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="blog.html?category=random"
+               class="category-card cat-random"
+               data-group="personal"
+               data-name="random miscellaneous weird">
+                <div class="category-top">
+                    <span class="category-icon">🛸</span>
+                    <span class="category-number">09</span>
+                </div>
+                <div class="category-info">
+                    <h3>THE WEIRD DRAWER</h3>
+                    <p>Uncategorized chaos. It has its own ecosystem in here.</p>
+                    <div class="category-meta">
+                        <span>05 POSTS</span>
+                        <span class="explore">EXPLORE ↗</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <span>🪐</span>
+            No categories found. The universe is not that empty.
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/categories.js' %}" defer></script>
+{% endblock %}

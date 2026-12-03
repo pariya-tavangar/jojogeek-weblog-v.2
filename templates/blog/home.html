@@ -1,0 +1,230 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}jojogeek weblog{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block nav_home_class %}active{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<main class="wrapper">
+
+    <section class="shell">
+
+        <div>
+            <div class="breadcrumb"> ROOT / ...</div>
+            <h1>
+                Welcome to<br>
+                my little<br>
+                <span>universe.</span>
+            </h1>
+
+            <p>
+                A collection of thoughts, experiments,
+                unfinished projects, strange interests
+                and things I probably think about too much.
+                <br>
+                Basically, my brain. But with better organization.
+            </p>
+
+            <div class="shell-buttons">
+                <a href="{% url 'blog:archives' %}" class="pixel-btn">EXPLORE MORE ↗</a>
+                <a href="{% url 'blog:about' %}" class="pixel-btn secondary">MEET THE AUTHOR</a>
+            </div>
+        </div>
+
+        <div class="scene">
+            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900"
+                 alt="Dreamy green pixel-world inspiration">
+            <div class="scene-caption">LOCATION: MY MIND</div>
+        </div>
+    
+    </section>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <div>PLAYER: <span>ME</span></div>
+        <div>LEVEL: <span>STILL LEARNING</span></div>
+        <div>MOOD: <span>CURIOUS ✦</span></div>
+        <div>INTERNET CONNECTION: <span>CONNECTED</span></div>
+    </div>
+
+    <!-- CONTENT -->
+    <section class="main-grid" id="writing">
+
+        <div>
+            <div class="section-title">
+                NEW QUEST UNLOCKED
+                <small>LATEST STORY FROM THE PLAYER</small>
+            </div>
+
+            <article class="featured">
+
+                <div class="featured-art">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+                         alt="Electronics and technology">
+                    <span class="art-tag">FEATURED POST ★</span>
+                </div>
+
+                <div class="featured-body">
+                    <div class="meta">01/12/2026 | TECHNOLOGY | 06 MIN</div>
+
+                    <h2>Building things is my favorite form of thinking.</h2>
+
+                    <p>
+                        There's a special kind of magic in turning
+                        a random thought into something that actually
+                        exists. Even if it takes 47 tutorials,
+                        three existential crises and a questionable
+                        amount of coffee.
+                    </p>
+
+                <a href="{% url 'blog:archives' %}" class="pixel-btn">START READING ↗</a>
+                </div>
+
+            </article>
+        </div>
+
+        <aside class="sidebar">
+
+            <div class="window">
+                <div class="window-header">
+                    <span>thought.exe</span>
+                    <span>■ ×</span>
+                </div>
+
+                <div class="window-content">
+                    <div class="small-pixel-p">RANDOM THOUGHT GENERATOR</div>
+
+                    <p id="thought">
+                        What if every unfinished project is just a parallel universe waiting for its moment?
+                    </p>
+
+                    <button id="generate">NEXT THOUGHT ↻</button>
+                </div>
+            </div>
+
+            <div class="window">
+                <div class="window-header">
+                    <span>currently_doing.txt</span>
+                    <span>■ ×</span>
+                </div>
+
+                <div class="window-content">
+
+                    <div class="activity">
+                        <span class="activity-icon">💻</span>
+                        <div>
+                            <small>BUILDING</small>
+                            <p>Making things on the internet.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <span class="activity-icon">🧠</span>
+                        <div>
+                            <small>THINKING</small>
+                            <p>About 19 unrelated subjects.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <span class="activity-icon">📚</span>
+                        <div>
+                            <small>LEARNING</small>
+                            <p>Something new. Again.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <span class="activity-icon">🌱</span>
+                        <div>
+                            <small>GROWING</small>
+                            <p>Slowly, but definitely.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="journal" id="journal">
+
+        <div class="section-title">
+            LITTLE SAVE FILES
+            <small>FRAGMENTS OF MY LIFE & THOUGHTS</small>
+        </div>
+
+        <div class="journal-grid">
+
+            <a href="#" class="journal-card">
+                <div class="journal-icon">🌙</div>
+                <div class="meta">NOV 28 | PERSONAL</div>
+                <h3>Things I think about at 2 AM.</h3>
+                <p>Some thoughts refuse to sleep.</p>
+                <span class="read-more">OPEN FILE →</span>
+            </a>
+
+            <a href="#" class="journal-card">
+                <div class="journal-icon">🪴</div>
+                <div class="meta">NOV 24 | LIFE</div>
+                <h3>Learning to enjoy the little things.</h3>
+                <p>A small reminder to slow down.</p>
+                <span class="read-more">OPEN FILE →</span>
+            </a>
+
+            <a href="#" class="journal-card">
+                <div class="journal-icon">🖥️</div>
+                <div class="meta">NOV 19 | CREATIVE</div>
+                <h3>My endless list of projects.</h3>
+                <p>There are simply not enough hours.</p>
+                <span class="read-more">OPEN FILE →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="inventory" id="about">
+
+        <div class="small-pixel-p">PLAYER INVENTORY / ITEMS I CARRY</div>
+
+        <h2>
+            A FEW THINGS<br>
+            THAT DEFINE MY WORLD.
+        </h2>
+
+        <div class="inventory-items">
+            <span>⌘ TECHNOLOGY</span>
+            <span>✿ CREATIVITY</span>
+            <span>♡ HUMAN BEHAVIOR</span>
+            <span>✧ CURIOSITY</span>
+            <span>⚙ PROGRAMMING</span>
+            <span>☁ DAYDREAMING</span>
+            <span>★ PHILOSOPHY</span>
+            <span>♧ LEARNING</span>
+        </div>
+
+        <p>Still collecting experiences. Inventory is never full.</p>
+
+        <a href="{% url 'blog:about' %}" class="pixel-btn secondary">MORE ABOUT ME →</a>
+
+    </section>
+
+</main>
+
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'js/home.js' %}" defer></script>
+{% endblock %}

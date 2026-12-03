@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post | Pixelverse.exe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f4f0e5;
+    --paper: #fffdf6;
+    --ink: #242d48;
+    --muted: #777b89;
+    --blue: #526bd5;
+    --blue-dark: #354ba9;
+    --pink: #e9a6b5;
+    --lavender: #c9c1ec;
+    --green: #a9c5a5;
+    --yellow: #f3d77e;
+    --line: #d9d3c4;
+    --shadow: 5px 5px 0 #242d48;
+    --soft-shadow: 3px 3px 0 #242d48;
+    --pixel: "Press Start 2P", monospace;
+    --silk: "Silkscreen", monospace;
+    --terminal: "VT323", monospace;
+    --body: "DM Sans", sans-serif;
+    --serif: "DM Serif Display", serif;
+}
+
+[data-theme="dark"] {
+    --bg: #171b2c;
+    --paper: #222940;
+    --ink: #f3eedf;
+    --muted: #a6abc0;
+    --blue: #8999ff;
+    --blue-dark: #6f80e8;
+    --pink: #bd8297;
+    --lavender: #9288c9;
+    --green: #789c82;
+    --yellow: #d5b75f;
+    --line: #414963;
+    --shadow: 5px 5px 0 #080b16;
+    --soft-shadow: 3px 3px 0 #080b16;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    transition: background .3s, color .3s;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.pixel {
+    font-family: var(--pixel);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.silk {
+    font-family: var(--silk);
+}
+
+.terminal {
+    font-family: var(--terminal);
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+.topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--blue);
+    color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--soft-shadow);
+    font-family: var(--pixel);
+    font-size: 14px;
+}
+
+.logo-name {
+    font-family: var(--pixel);
+    font-size: 10px;
+}
+
+.logo-sub {
+    color: var(--muted);
+    font: 15px var(--terminal);
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    font-family: var(--silk);
+    font-size: 12px;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+nav a:hover, nav a.active { color: var(--blue); }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--soft-shadow);
+    font-size: 17px;
+}
+
+.icon-btn:active { transform: translate(2px,2px); box-shadow: none; }
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    padding: 23px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font: 16px var(--terminal);
+    color: var(--muted);
+}
+
+.breadcrumb a:hover { color: var(--blue); }
+.breadcrumb span:last-child { color: var(--blue); }
+
+/* PAGE LAYOUT */
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 35px;
+    align-items: start;
+    padding-bottom: 100px;
+}
+
+/* ARTICLE */
+
+.article {
+    min-width: 0;
+}
+
+.article-heading {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: 38px 42px;
+    position: relative;
+}
+
+.article-label {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--blue);
+    font: 10px var(--pixel);
+    margin-bottom: 22px;
+}
+
+.article-label::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: var(--pink);
+    display: inline-block;
+}
+
+.article-heading h1 {
+    font: clamp(36px, 5vw, 58px)/1.08 var(--serif);
+    letter-spacing: -1.5px;
+    margin: 0 0 20px;
+    max-width: 720px;
+}
+
+.article-subtitle {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    font: 16px var(--terminal);
+    color: var(--muted);
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    background: var(--lavender);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.meta-dot { color: var(--pink); }
+
+/* COVER IMAGE */
+
+.cover {
+    margin-top: 32px;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    position: relative;
+    background: var(--lavender);
+}
+
+.cover img {
+    width: 100%;
+    height: 390px;
+    display: block;
+    object-fit: cover;
+    image-rendering: auto;
+}
+
+.cover-caption {
+    background: var(--paper);
+    padding: 12px 16px;
+    font: 15px var(--terminal);
+    color: var(--muted);
+    border-top: 2px solid var(--ink);
+}
+
+/* ARTICLE BODY */
+
+.article-body {
+    margin-top: 45px;
+    padding: 0 28px;
+    font-size: 17px;
+    line-height: 1.95;
+    color: var(--ink);
+}
+
+.article-body p { margin: 0 0 25px; }
+
+.article-body h2 {
+    font: 34px var(--serif);
+    margin: 48px 0 18px;
+    letter-spacing: -.5px;
+}
+
+.article-body h3 {
+    font: 23px var(--serif);
+    margin: 34px 0 12px;
+}
+
+.article-body a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+}
+
+.article-body blockquote {
+    margin: 35px 0;
+    padding: 24px 28px;
+    background: var(--lavender);
+    color: #242d48;
+    border: 2px solid var(--ink);
+    box-shadow: var(--soft-shadow);
+    font: 24px/1.5 var(--serif);
+    position: relative;
+}
+
+.article-body blockquote::before {
+    content: "“";
+    position: absolute;
+    top: -19px;
+    left: 12px;
+    font: 60px var(--serif);
+    color: var(--blue-dark);
+}
+
+.article-body img {
+    width: 100%;
+    border: 2px solid var(--ink);
+    margin: 15px 0 5px;
+}
+
+.image-note {
+    display: block;
+    font: 15px var(--terminal);
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.article-body ul {
+    padding-left: 22px;
+    margin: 20px 0 28px;
+}
+
+.article-body li { padding-left: 8px; margin-bottom: 10px; }
+
+.article-body li::marker { color: var(--blue); }
+
+/* PIXEL DIVIDER */
+
+.pixel-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 45px 0;
+}
+
+.pixel-divider span {
+    width: 9px;
+    height: 9px;
+    background: var(--pink);
+}
+
+.pixel-divider span:nth-child(2n) {
+    background: var(--blue);
+    transform: translateY(-5px);
+}
+
+.pixel-divider span:nth-child(3n) {
+    background: var(--green);
+    transform: translateY(4px);
+}
+
+/* END NOTE */
+
+.end-note {
+    background: var(--yellow);
+    color: #242d48;
+    padding: 24px 28px;
+    border: 2px solid var(--ink);
+    box-shadow: var(--soft-shadow);
+    margin: 40px 0;
+    font: 17px/1.7 var(--terminal);
+}
+
+.end-note strong {
+    display: block;
+    font: 9px var(--pixel);
+    margin-bottom: 12px;
+}
+
+/* TAGS */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 25px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.tag {
+    padding: 8px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font: 14px var(--terminal);
+    transition: .2s;
+}
+
+.tag:hover {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+/* REACTIONS */
+
+.reaction-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.reaction-row p {
+    margin: 0;
+    font: 10px var(--pixel);
+}
+
+.reactions {
+    display: flex;
+    gap: 9px;
+}
+
+.reaction {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 9px 13px;
+    box-shadow: var(--soft-shadow);
+    font: 17px var(--terminal);
+    transition: .2s;
+}
+
+.reaction:hover { transform: translateY(-3px); }
+.reaction.selected {
+    background: var(--pink);
+    color: #242d48;
+}
+
+/* SHARE */
+
+.share-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    color: var(--muted);
+    font: 16px var(--terminal);
+}
+
+.share-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    padding: 7px 12px;
+    font: 15px var(--terminal);
+}
+
+.share-btn:hover { background: var(--paper); }
+
+/* COMMENTS */
+
+.comments-section {
+    margin-top: 65px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font: 10px var(--pixel);
+    line-height: 2;
+    margin: 0;
+}
+
+.comment-count {
+    color: var(--muted);
+    font: 18px var(--terminal);
+}
+
+.comment {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.comment-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    background: var(--green);
+    font-size: 20px;
+}
+
+.comment:nth-of-type(3) .comment-avatar { background: var(--pink); }
+.comment:nth-of-type(4) .comment-avatar { background: var(--lavender); }
+
+.comment-content {
+    flex: 1;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 15px 18px;
+    box-shadow: var(--soft-shadow);
+}
+
+.comment-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.comment-name {
+    font: 17px var(--terminal);
+    font-weight: bold;
+}
+
+.comment-date {
+    font: 14px var(--terminal);
+    color: var(--muted);
+}
+
+.comment-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.comment-reply {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--blue);
+    font: 14px var(--terminal);
+    cursor: pointer;
+}
+
+/* COMMENT FORM */
+
+.comment-form {
+    margin-top: 35px;
+    padding: 25px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.comment-form h3 {
+    margin: 0 0 8px;
+    font: 10px var(--pixel);
+    line-height: 2;
+}
+
+.comment-form > p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font: 16px var(--terminal);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.comment-form input,
+.comment-form textarea {
+    width: 100%;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 13px;
+    font: 15px var(--body);
+    outline: none;
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus { border-color: var(--blue); }
+
+.comment-form textarea {
+    margin-top: 12px;
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+
+
+/* COMMENT USER + ADMIN BADGE */
+
+.comment-user {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-badge {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 3px 6px;
+    font: 7px "Press Start 2P", monospace;
+    line-height: 1.7;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    vertical-align: middle;
+}
+
+/* NESTED REPLIES */
+
+.reply-comment {
+    margin: 20px 0 0 18px;
+    padding-left: 15px;
+    border-left: 2px dashed var(--pink);
+}
+
+.reply-comment .comment-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.reply-comment .comment-content {
+    box-shadow: none;
+    background: var(--bg);
+}
+
+.admin-comment .comment-content {
+    border-color: var(--blue);
+}
+
+/* REPLY BUTTON */
+
+.comment-reply {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin-top: 12px;
+    color: var(--blue);
+    font: 15px var(--terminal);
+    cursor: pointer;
+}
+
+.comment-reply:hover {
+    text-decoration: underline;
+}
+
+/* INLINE REPLY FORM */
+
+.reply-form {
+    margin: 15px 0 5px 18px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px dashed var(--blue);
+}
+
+.reply-form textarea {
+    width: 100%;
+    min-height: 75px;
+    resize: vertical;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 10px;
+    font: 14px var(--body);
+    outline: none;
+}
+
+.reply-form textarea:focus {
+    border-color: var(--blue);
+}
+
+.reply-form button {
+    margin-top: 9px;
+    padding: 8px 12px;
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--ink);
+    font: 8px var(--pixel);
+}
+
+.reply-form .cancel-reply {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--line);
+    margin-left: 7px;
+}
+
+@media (max-width: 600px) {
+    .reply-comment {
+        margin-left: 8px;
+        padding-left: 10px;
+    }
+}
+
+
+
+.submit-btn {
+    margin-top: 13px;
+    background: var(--blue);
+    color: white;
+    border: 2px solid var(--ink);
+    padding: 13px 20px;
+    box-shadow: var(--soft-shadow);
+    font: 9px var(--pixel);
+}
+
+.submit-btn:hover { background: var(--blue-dark); }
+
+/* SIDEBAR */
+
+.sidebar {
+    position: sticky;
+    top: 25px;
+}
+
+.side-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: var(--soft-shadow);
+    margin-bottom: 25px;
+    padding: 20px;
+}
+
+.side-title {
+    font: 9px var(--pixel);
+    line-height: 1.9;
+    margin: 0 0 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.toc a {
+    display: block;
+    padding: 9px 0;
+    font: 16px var(--terminal);
+    color: var(--muted);
+    border-bottom: 1px dotted var(--line);
+}
+
+.toc a:hover { color: var(--blue); padding-left: 5px; }
+
+.toc a::before {
+    content: "›";
+    color: var(--pink);
+    margin-right: 8px;
+}
+
+.author-card { text-align: center; }
+
+.author-pixel {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    background: var(--lavender);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    box-shadow: var(--soft-shadow);
+}
+
+.author-card h3 {
+    font: 9px var(--pixel);
+    margin: 10px 0;
+}
+
+.author-card p {
+    color: var(--muted);
+    font: 17px/1.5 var(--terminal);
+    margin: 0;
+}
+
+.author-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--blue);
+    font: 15px var(--terminal);
+}
+
+.related-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.related-item:last-child { border-bottom: 0; }
+
+.related-thumb {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+}
+
+.related-item h4 {
+    margin: 0 0 6px;
+    font: 17px/1.2 var(--terminal);
+}
+
+.related-item span {
+    color: var(--muted);
+    font: 13px var(--terminal);
+}
+
+.pixel-widget {
+    text-align: center;
+    background: var(--blue);
+    color: white;
+    padding: 22px 15px;
+    border: 2px solid var(--ink);
+    box-shadow: var(--soft-shadow);
+}
+
+.pixel-widget .pixel-art {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.pixel-widget p {
+    font: 17px/1.5 var(--terminal);
+    margin: 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
+    padding: 30px 0;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font: 16px var(--terminal);
+    color: var(--muted);
+}
+
+.footer-inner strong { color: var(--blue); }
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+    .side-card { margin: 0; }
+    .pixel-widget { grid-column: span 2; }
+}
+
+@media (max-width: 650px) {
+    .container { width: min(100% - 26px, 1120px); }
+    .topbar { flex-wrap: wrap; padding: 15px 0; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+    nav a { font-size: 11px; }
+    .article-heading { padding: 27px 22px; }
+    .article-heading h1 { font-size: 39px; }
+    .cover img { height: 250px; }
+    .article-body { padding: 0 8px; font-size: 16px; }
+    .article-body h2 { font-size: 29px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .pixel-widget { grid-column: auto; }
+    .form-grid { grid-template-columns: 1fr; }
+    .reaction-row { align-items: flex-start; flex-direction: column; }
+    .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container topbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">P</div>
+            <div>
+                <div class="logo-name">JOJOGEEK.IR</div>
+                <div class="logo-sub">a tiny corner of the internet</div>
+            </div>
+        </a>
+
+        <nav>
+            <a href="{% url 'blog:home' %}" class="active">HOME</a>
+            <a href="{% url 'blog:archives' %}" class="active">BLOG</a>
+            <a href="{% url 'blog:journal' %}">JOURNAL</a>
+            <a href="{% url 'blog:categories' %}">CATEGORIES</a>
+            <a href="{% url 'blog:about' %}">ABOUT</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="index.html">home</a>
+        <span>/</span>
+        <a href="blog.html">blog</a>
+        <span>/</span>
+        <span>the art of being a beginner</span>
+    </div>
+
+    <div class="page-layout">
+
+        <!-- MAIN ARTICLE -->
+        <article class="article">
+
+            <div class="article-heading">
+                <div class="article-label">CREATIVITY / PERSONAL</div>
+
+                <h1>The art of being a beginner</h1>
+
+                <p class="article-subtitle">
+                    On starting things badly, learning in public, and making peace
+                    with the beautiful mess of not knowing what you're doing.
+                </p>
+
+                <div class="article-meta">
+                    <div class="author">
+                        <div class="avatar">🌱</div>
+                        <span>by Maryam</span>
+                    </div>
+                    <span class="meta-dot">✦</span>
+                    <span>November 28, 2026</span>
+                    <span class="meta-dot">✦</span>
+                    <span>6 min read</span>
+                </div>
+            </div>
+
+            <div class="cover">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&q=85" alt="Notebook and writing desk">
+                <div class="cover-caption">
+                    <span>FIG. 01</span> &nbsp; a little evidence of trying
+                </div>
+            </div>
+
+            <!-- ARTICLE CONTENT -->
+            <div class="article-body">
+
+                <p>
+                    There's a very specific kind of discomfort that comes with
+                    being a beginner. You have a perfectly clear picture in your
+                    head of what you want to make, but your hands seem to have
+                    received a completely different set of instructions.
+                </p>
+
+                <p>
+                    You open a blank document. You stare at it. You write three
+                    words, delete them, change the font, and suddenly you're
+                    researching the history of typography instead of doing the
+                    thing you sat down to do.
+                </p>
+
+                <p>
+                    I know this particular dance rather well.
+                </p>
+
+                <blockquote>
+                    Maybe the point isn't to be good at something immediately.
+                    Maybe the point is to become someone who keeps showing up.
+                </blockquote>
+
+                <h2 id="permission">01. Give yourself permission to be terrible</h2>
+
+                <p>
+                    Somewhere along the way, we started treating the first
+                    attempt like a final performance. We want the first sketch
+                    to look professional, the first line of code to be elegant,
+                    and the first draft to sound like it came from someone
+                    who has been doing this for twenty years.
+                </p>
+
+                <p>
+                    That's an unreasonable expectation. And frankly, a terrible
+                    project manager.
+                </p>
+
+                <p>
+                    The first version is allowed to be awkward. It is allowed
+                    to have questionable decisions, strange proportions, and
+                    a few bugs that make you question your life choices.
+                    That's what first versions are for.
+                </p>
+
+                <div class="pixel-divider">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+
+                <h2 id="process">02. Fall in love with the process</h2>
+
+                <p>
+                    We spend so much time imagining the finished thing that
+                    we forget the actual experience of making it. The little
+                    discoveries. The accidental solutions. The moment when
+                    something finally clicks after an hour of confusion.
+                </p>
+
+                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&q=85" alt="Creative workspace with notebook and laptop">
+                <span class="image-note">a workspace in its natural habitat</span>
+
+                <p>
+                    I want to get better at noticing those moments. Not just
+                    the finished result, but the tiny pieces of progress that
+                    happen along the way.
+                </p>
+
+                <h3>A few things I'm trying to remember:</h3>
+
+                <ul>
+                    <li>Make the ugly first version. It has to exist before it can improve.</li>
+                    <li>Don't confuse researching with actually doing the work.</li>
+                    <li>Keep a record of what you learn, even if it seems obvious.</li>
+                    <li>Let curiosity lead sometimes. Not everything needs a productivity score.</li>
+                </ul>
+
+                <div class="pixel-divider">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+
+                <h2 id="beginning">03. There is no perfect moment to begin</h2>
+
+                <p>
+                    We wait for the right tools, the right schedule, the right
+                    mood, the right amount of confidence. We build elaborate
+                    plans around the possibility of beginning, as if preparation
+                    itself could somehow count as the experience.
+                </p>
+
+                <p>
+                    But confidence is usually a souvenir. You get it after
+                    you've done something, not before.
+                </p>
+
+                <p>
+                    So here's to being a beginner. To asking silly questions,
+                    making strange things, getting things wrong, and trying
+                    again tomorrow.
+                </p>
+
+                <div class="end-note">
+                    <strong>✦ SAVE POINT REACHED</strong>
+                    You don't need to have it all figured out. You just need
+                    to take the next small step. That's enough for today.
+                </div>
+
+                <p>
+                    And if you're also starting something new, I hope you let
+                    yourself enjoy the beginning. It's a strange little place,
+                    but there's a lot of magic in it.
+                </p>
+
+            </div>
+
+            <!-- TAGS -->
+            <div class="tags">
+                <a href="#" class="tag">#creativity</a>
+                <a href="#" class="tag">#learning</a>
+                <a href="#" class="tag">#personal growth</a>
+                <a href="#" class="tag">#beginnings</a>
+            </div>
+
+            <!-- REACTIONS -->
+            <div class="reaction-row">
+                <p>LEAVE A LITTLE SOMETHING</p>
+                <div class="reactions">
+                    <button class="reaction" data-reaction="heart">♡ <span>12</span></button>
+                    <button class="reaction" data-reaction="sparkle">✦ <span>8</span></button>
+                    <button class="reaction" data-reaction="thought">☁ <span>4</span></button>
+                </div>
+            </div>
+
+            <!-- SHARE -->
+            <div class="share-row">
+                <span>Pass it along:</span>
+                <button class="share-btn" id="copyLink">↗ Copy link</button>
+                <button class="share-btn" id="nativeShare">✧ Share</button>
+            </div>
+
+
+<!-- COMMENTS -->
+<section class="comments-section" id="comments">
+
+    <div class="section-heading">
+        <h2>THE LITTLE MESSAGE BOARD</h2>
+        <span class="comment-count" id="commentCount">03 messages</span>
+    </div>
+
+    <div id="commentList">
+
+        <!-- COMMENT 1 -->
+        <div class="comment">
+            <div class="comment-avatar">🐸</div>
+
+            <div class="comment-content">
+                <div class="comment-top">
+                    <div class="comment-user">
+                        <span class="comment-name">tinyfrog</span>
+                    </div>
+                    <span class="comment-date">2 hours ago</span>
+                </div>
+
+                <p>
+                    "Confidence is usually a souvenir" is such a good way to put it.
+                    I think I needed to hear this today.
+                </p>
+
+                <button class="comment-reply">↳ Reply</button>
+
+                <!-- ADMIN REPLY -->
+                <div class="comment reply-comment admin-comment">
+                    <div class="comment-avatar">🌱</div>
+
+                    <div class="comment-content">
+                        <div class="comment-top">
+                            <div class="comment-user">
+                                <span class="comment-name">Maryam</span>
+                                <span class="admin-badge">ADMIN</span>
+                            </div>
+                            <span class="comment-date">1 hour ago</span>
+                        </div>
+
+                        <p>
+                            I'm glad it found you at the right time. We're all
+                            just figuring things out, one questionable decision
+                            at a time. ♡
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMMENT 2 -->
+        <div class="comment">
+            <div class="comment-avatar">🍓</div>
+
+            <div class="comment-content">
+                <div class="comment-top">
+                    <div class="comment-user">
+                        <span class="comment-name">strawberry.exe</span>
+                    </div>
+                    <span class="comment-date">Yesterday</span>
+                </div>
+
+                <p>
+                    The part about researching instead of doing the work felt
+                    a little too personal. Anyway, lovely post!
+                </p>
+
+                <button class="comment-reply">↳ Reply</button>
+            </div>
+        </div>
+
+        <!-- COMMENT 3 -->
+        <div class="comment">
+            <div class="comment-avatar">🪴</div>
+
+            <div class="comment-content">
+                <div class="comment-top">
+                    <div class="comment-user">
+                        <span class="comment-name">greenhouse</span>
+                    </div>
+                    <span class="comment-date">2 days ago</span>
+                </div>
+
+                <p>
+                    Saving this for the next time I convince myself that I
+                    need another tutorial before starting.
+                </p>
+
+                <button class="comment-reply">↳ Reply</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COMMENT FORM -->
+    <form class="comment-form" id="commentForm">
+        <h3>LEAVE A MESSAGE ✎</h3>
+        <p>Your thoughts are welcome here. Be nice to the other pixels.</p>
+
+        <div class="form-grid">
+            <input type="text" id="commentName" placeholder="Your name" required>
+            <input type="email" id="commentEmail" placeholder="Your email (optional)">
+        </div>
+
+        <textarea id="commentMessage"
+            placeholder="Write something nice, strange, or thoughtful..."
+            required></textarea>
+
+        <button class="submit-btn" type="submit">SEND MESSAGE ↗</button>
+    </form>
+
+</section>
+
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="side-card author-card">
+                <div class="author-pixel">👩🏻‍💻</div>
+                <h3>THE HUMAN BEHIND THIS</h3>
+                <p>
+                    A curious person collecting thoughts, ideas, unfinished
+                    projects, and little pieces of the world.
+                </p>
+                <a href="about.html" class="author-link">more about me ↗</a>
+            </div>
+
+            <div class="side-card">
+                <h3 class="side-title">IN THIS POST</h3>
+                <div class="toc">
+                    <a href="#permission">Give yourself permission</a>
+                    <a href="#process">Fall in love with the process</a>
+                    <a href="#beginning">There is no perfect moment</a>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h3 class="side-title">YOU MIGHT ALSO LIKE</h3>
+
+                <a href="post_detail.html" class="related-item">
+                    <img class="related-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&q=80" alt="">
+                    <div>
+                        <h4>My relationship with technology</h4>
+                        <span>5 min read</span>
+                    </div>
+                </a>
+
+                <a href="post_detail.html" class="related-item">
+                    <img class="related-thumb" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=200&q=80" alt="">
+                    <div>
+                        <h4>Things I want to remember</h4>
+                        <span>3 min read</span>
+                    </div>
+                </a>
+
+                <a href="post_detail.html" class="related-item">
+                    <img class="related-thumb" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=200&q=80" alt="">
+                    <div>
+                        <h4>A small collection of ideas</h4>
+                        <span>7 min read</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="pixel-widget">
+                <div class="pixel-art">☁️ 🌱</div>
+                <p>
+                    You're doing better than you think.
+                    Keep going, little human.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span>© 2026 <strong>PIXELVERSE.EXE</strong></span>
+        <span>made with curiosity & too many open tabs ✦</span>
+        <a href="blog.html">← back to the blog</a>
+    </div>
+</footer>
+
+<script>
+// THEME TOGGLE
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    localStorage.setItem("pixel-theme", theme);
+}
+
+const savedTheme = localStorage.getItem("pixel-theme") || "light";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+});
+
+// REACTIONS
+document.querySelectorAll(".reaction").forEach(button => {
+    button.addEventListener("click", () => {
+        const count = button.querySelector("span");
+        const selected = button.classList.toggle("selected");
+        const original = Number(count.textContent);
+        count.textContent = selected ? original + 1 : original - 1;
+    });
+});
+
+// COPY LINK
+document.getElementById("copyLink").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(window.location.href);
+        document.getElementById("copyLink").textContent = "✓ Copied!";
+    } catch {
+        document.getElementById("copyLink").textContent = "Copy unavailable";
+    }
+});
+
+// NATIVE SHARE
+document.getElementById("nativeShare").addEventListener("click", async () => {
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: document.title,
+                url: window.location.href
+            });
+        } catch (error) {
+            // User cancelled the share sheet.
+        }
+    } else {
+        document.getElementById("copyLink").click();
+    }
+});
+
+// COMMENT FORM DEMO
+const commentForm = document.getElementById("commentForm");
+const commentList = document.getElementById("commentList");
+const commentCount = document.getElementById("commentCount");
+
+commentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("commentName").value.trim();
+    const message = document.getElementById("commentMessage").value.trim();
+
+    if (!name || !message) return;
+
+    const comment = document.createElement("div");
+    comment.className = "comment";
+
+    const avatar = document.createElement("div");
+    avatar.className = "comment-avatar";
+    avatar.textContent = "💬";
+
+    const content = document.createElement("div");
+    content.className = "comment-content";
+
+    const top = document.createElement("div");
+    top.className = "comment-top";
+
+    const username = document.createElement("span");
+    username.className = "comment-name";
+    username.textContent = name;
+
+    const date = document.createElement("span");
+    date.className = "comment-date";
+    date.textContent = "Just now";
+
+    const text = document.createElement("p");
+    text.textContent = message;
+
+    top.append(username, date);
+    content.append(top, text);
+    comment.append(avatar, content);
+
+    commentList.appendChild(comment);
+    commentForm.reset();
+
+    const count = commentList.querySelectorAll(".comment").length;
+    commentCount.textContent = `${String(count).padStart(2, "0")} messages`;
+});
+
+// TABLE OF CONTENTS ACTIVE STATE
+const sections = document.querySelectorAll(".article-body h2[id]");
+const tocLinks = document.querySelectorAll(".toc a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.id;
+        }
+    });
+
+    tocLinks.forEach(link => {
+        link.style.color =
+            link.getAttribute("href") === `#${current}`
+                ? "var(--blue)"
+                : "";
+    });
+});
+</script>
+
+</body>
+</html>
