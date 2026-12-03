@@ -1,43 +1,4 @@
 
-:root {
-    --bg:#f5f0e5;
-    --paper:#fffdf6;
-    --ink:#292b50;
-    --blue:#5968bd;
-    --pink:#e7a5b2;
-    --purple:#a99bd2;
-    --green:#9ab99a;
-    --yellow:#f2d58a;
-    --line:#292b50;
-    --muted:#858197;
-}
-
-[data-theme="dark"] {
-    --bg:#202239;
-    --paper:#30334f;
-    --ink:#f5f0e5;
-    --blue:#8998ee;
-    --pink:#d98eaa;
-    --purple:#b7a3e6;
-    --green:#a2c6a5;
-    --yellow:#eacb80;
-    --line:#d2c9ec;
-    --muted:#b6b2cf;
-}
-
-* { box-sizing:border-box; }
-
-body {
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'VT323',monospace;
-    font-size:20px;
-    transition:.3s;
-}
-
-a { color:inherit;text-decoration:none; }
-button,input,select { font:inherit; }
 
 .small {
     font-family:'Silkscreen',monospace;
@@ -48,37 +9,6 @@ button,input,select { font:inherit; }
     font-family:'Press Start 2P',monospace;
     line-height:1.8;
 }
-
-header {
-    height:75px;
-    padding:0 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:var(--paper);
-    border-bottom:2px solid var(--line);
-}
-
-.logo {
-    font-family:'Press Start 2P';
-    font-size:14px;
-    color:var(--blue);
-}
-
-.logo span { color:var(--pink); }
-
-nav {
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-nav a {
-    font-family:'Silkscreen';
-    font-size:10px;
-}
-
-nav a:hover,nav a.active { color:var(--pink); }
 
 
 .eyebrow {
@@ -488,11 +418,6 @@ footer {
 }
 
 @media(max-width:550px) {
-    header { padding:0 15px; }
-    .logo { font-size:10px; }
-    nav { gap:10px; }
-    nav a { font-size:8px; }
-    nav a:nth-child(3) { display:none; }
     .wrapper { padding:30px 17px; }
     .posts { grid-template-columns:1fr; }
     .posts.list .post-card { grid-template-columns:1fr; }
@@ -505,61 +430,12 @@ footer {
 }
 
 
-/* SHARED SITE HEADER & FOOTER — matched to about.html */
-:root {
-    --pixel: "Press Start 2P", monospace;
-    --silk: "Silkscreen", monospace;
-    --terminal: "VT323", monospace;
-    --soft-shadow: 3px 3px 0 var(--ink);
-}
-
-.container {
-    width: min(1120px, calc(100% - 40px));
-    margin: auto;
-}
-
 .site-header {
     height: auto;
     padding: 0;
     display: block;
     border-bottom: 2px solid var(--ink);
     background: var(--paper);
-}
-
-.topbar {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: inherit;
-    text-decoration: none;
-}
-
-.logo-icon {
-    width: 38px;
-    height: 38px;
-    background: var(--blue);
-    color: white;
-    display: grid;
-    place-items: center;
-    box-shadow: var(--soft-shadow);
-    font: 14px var(--pixel);
-    flex: 0 0 auto;
-}
-
-.logo-name { font: 10px var(--pixel); }
-
-.logo-sub {
-    color: var(--muted);
-    font: 15px var(--terminal);
-    margin-top: 5px;
 }
 
 .site-header nav {
@@ -581,57 +457,10 @@ footer {
 .site-header nav a:hover,
 .site-header nav a.active { color: var(--blue); }
 
-.header-actions {
-    display: flex;
-    gap: 10px;
-    flex: 0 0 auto;
-}
 
-.icon-btn {
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: var(--soft-shadow);
-    font-size: 17px;
-    cursor: pointer;
-}
 
-.icon-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: none;
-}
-
-footer {
-    display: block;
-    background: var(--paper);
-    border-top: 2px solid var(--ink);
-    padding: 30px 0;
-    margin-top: 90px;
-}
-
-.footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    color: var(--muted);
-    font: 16px var(--terminal);
-}
-
-.footer-inner strong { color: var(--blue); }
-
-.footer-inner a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.footer-inner a:hover { color: var(--blue); }
 
 @media (max-width: 650px) {
-    .container { width: min(100% - 26px, 1120px); }
-    .topbar { flex-wrap: wrap; padding: 15px 0; }
     .site-header nav {
         order: 3;
         width: 100%;
@@ -639,7 +468,6 @@ footer {
         gap: 8px;
         flex-wrap: wrap;
     }
-    .site-header nav a { font-size: 11px; }
-    .site-header nav a:nth-child(3) { display: inline; }
-    .footer-inner { flex-direction: column; text-align: center; }
+    .site-header { font-size: 11px; }
+    .site-header :nth-child(3) { display: inline; }
 }
