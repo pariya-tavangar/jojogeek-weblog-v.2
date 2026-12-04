@@ -9,6 +9,7 @@
     --green: #9ab99a;
     --yellow: #f2d58a;
     --line: #292b50;
+    --shadow :#292b50 ;
     --muted: #77758b;
     --soft-shadow: 3px 3px 0 #292b50;
     --pixel: 'Press Start 2P', monospace;
@@ -27,6 +28,7 @@
     --green: #a2c6a5;
     --yellow: #c99d38;
     --line: #d2c9ec;
+    --shadow:#14152e;
     --muted: #b6b2cf;
     --soft-shadow: 3px 3px 0 #080b16;
 }

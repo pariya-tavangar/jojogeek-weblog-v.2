@@ -1,54 +1,8 @@
-:root {
-    --bg: #f5f0e6;
-    --paper: #fffdf6;
-    --ink: #252b49;
-    --muted: #85849a;
-    --blue: #5269cf;
-    --pink: #e89aaf;
-    --green: #8cae91;
-    --yellow: #e9c66e;
-    --purple: #a99bd4;
-    --border: #252b49;
-    --shadow: 5px 5px 0 #252b49;
-}
-
-[data-theme="dark"] {
-    --bg: #171a2c;
-    --paper: #242943;
-    --ink: #f4eddf;
-    --muted: #aaa9bd;
-    --blue: #8999f0;
-    --pink: #e9a1ba;
-    --green: #a2c4a0;
-    --yellow: #f0d184;
-    --purple: #c1b2ed;
-    --border: #080b19;
-    --shadow: 5px 5px 0 #080b19;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'VT323', monospace;
-    font-size: 21px;
-    transition: .25s;
-    min-height: 100vh;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button, input, textarea, select {
+/* button, input, textarea, select {
     font: inherit;
-}
+} */
+
+
 
 .pixel {
     font-family: 'Press Start 2P', cursive;
@@ -59,76 +13,6 @@ button, input, textarea, select {
     margin: auto;
     padding: 0 30px;
 }
-
-/* NAVIGATION */
-
-nav {
-    border-bottom: 3px solid var(--border);
-    background: var(--paper);
-}
-
-.nav-inner {
-    max-width: 1180px;
-    margin: auto;
-    padding: 18px 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font-family: 'Press Start 2P';
-    font-size: 13px;
-    color: var(--blue);
-}
-
-.logo span {
-    color: var(--pink);
-}
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-    font-size: 23px;
-}
-
-.nav-links a {
-    color: var(--muted);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--blue);
-}
-
-.theme-btn {
-    background: var(--paper);
-    color: var(--ink);
-    border: 2px solid var(--border);
-    padding: 7px 10px;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 var(--border);
-}
-
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--blue);
-    font: 9px var(--pixel);
-    margin-bottom: 25px;
-}
-
-.eyebrow::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    background: var(--pink);
-}
-
-/* INTRO */
 
 .intro {
     padding: 45px 0 35px;
@@ -179,9 +63,9 @@ nav {
     flex-wrap: wrap;
     gap: 12px;
     background: var(--paper);
-    border: 2px solid var(--border);
+    border: 2px solid var(--shadow);
     padding: 11px 15px;
-    box-shadow: 3px 3px 0 var(--border);
+    box-shadow: 3px 3px 0 var(--shadow);
     margin: 20px 0 35px;
     color: var(--muted);
     font-size: 19px;
@@ -213,7 +97,7 @@ nav {
 
 .write-box {
     background: var(--paper);
-    border: 3px solid var(--border);
+    border: 3px solid var(--shadow);
     box-shadow: var(--shadow);
     margin-bottom: 45px;
 }
