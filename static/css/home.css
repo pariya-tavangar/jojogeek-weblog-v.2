@@ -35,45 +35,6 @@
 }
 
 
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--blue);
-    font: 9px var(--pixel);
-    margin-bottom: 25px;
-}
-
-.breadcrumb::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    background: var(--pink);
-}
-
-
-.pixel-btn {
-    display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
-    padding: 12px 17px;
-    font-family: 'Silkscreen';
-    font-size: 10px;
-    background: var(--blue);
-    color: white;
-    transition: .15s;
-}
-
-.pixel-btn:hover {
-    transform: translate(3px,3px);
-    box-shadow: 1px 1px 0 var(--line);
-}
-
-.pixel-btn.secondary {
-    background: var(--paper);
-    color: var(--ink);
-}
-
 .small-pixel-p {
     font-family: 'Silkscreen', monospace;
     font-size: 10px;

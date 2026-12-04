@@ -1,18 +1,3 @@
-const themeToggle = document.getElementById("themeToggle");
-
-function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
-    localStorage.setItem("pixel-theme", theme);
-}
-
-applyTheme(localStorage.getItem("pixel-theme") || "light");
-
-themeToggle.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    applyTheme(current === "dark" ? "light" : "dark");
-});
-
 // ARCHIVE FILTERS
 const posts = document.getElementById("posts");
 const cards = [...document.querySelectorAll(".post-card")];
