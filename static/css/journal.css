@@ -100,6 +100,8 @@
     border: 3px solid var(--shadow);
     box-shadow: var(--shadow);
     margin-bottom: 45px;
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .window-bar {
@@ -215,6 +217,8 @@
     display: grid;
     grid-template-columns: 90px 1fr;
     transition: .2s;
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .entry:hover {
@@ -303,7 +307,6 @@
     text-decoration: underline;
 }
 
-/* SIDEBAR */
 
 .sidebar-box {
     background: var(--paper);
@@ -322,6 +325,8 @@
 
 .sidebar-content {
     padding: 17px;
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .calendar-header {

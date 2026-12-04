@@ -148,11 +148,10 @@ nav a:hover, nav a.active {
     box-shadow: none;
 }
 
-
 .pixel-btn.primary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -163,8 +162,8 @@ nav a:hover, nav a.active {
 
 .pixel-btn.secondary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -175,8 +174,8 @@ nav a:hover, nav a.active {
 
 .pixel-btn.tertiary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -187,7 +186,7 @@ nav a:hover, nav a.active {
 
 .pixel-btn:hover {
     transform: translate(3px,3px);
-    box-shadow: 1px 1px 0 var(--line);
+    box-shadow: 1px 1px 0 var(--shadow);
 }
 
 footer {

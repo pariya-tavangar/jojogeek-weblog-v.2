@@ -43,8 +43,8 @@
 
 .scene {
     background: #b8c5ed;
-    border: 3px solid var(--line);
-    box-shadow: 6px 6px 0 var(--line);
+    border: 3px solid var(--shadow);
+    box-shadow: 6px 6px 0 var(--shadow);
     height: 280px;
     overflow: hidden;
     position: relative;
@@ -65,13 +65,12 @@
     bottom: 10px;
     left: 10px;
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 7px 10px;
     font-family: 'Silkscreen';
     font-size: 9px;
 }
 
-/* STATUS */
 
 .status-bar {
     display: flex;
@@ -80,16 +79,15 @@
     gap: 12px;
     padding: 13px 18px;
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     margin-bottom: 55px;
     font-family: 'Silkscreen';
     font-size: 9px;
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
-.status-bar span { color: var(--blue); }
+.status-bar span { color: var(--blue);}
 
-
-/* SECTION */
 
 .main-grid {
     display: grid;
@@ -112,13 +110,10 @@
     margin-top: 8px;
 }
 
-
-/* FEATURED */
-
 .featured {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 5px 5px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
 }
 
 .featured-art {
@@ -183,8 +178,8 @@
 
 .window {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .window-header {
@@ -247,8 +242,8 @@
 
 .journal-card {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 20px;
     transition: .2s;
 }
@@ -278,8 +273,8 @@
     margin-top: 75px;
     padding: 30px;
     background: var(--pink);
-    border: 2px solid var(--line);
-    box-shadow: 5px 5px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
     color: #292b50;
 }
 
@@ -297,7 +292,7 @@
 
 .inventory-items span {
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 10px 14px;
     font-family: 'Silkscreen';
     font-size: 10px;
