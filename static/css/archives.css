@@ -49,8 +49,6 @@
 .archive-info strong { color:var(--blue); }
 
 
-/* FEATURED */
-
 .featured {
     display:grid;
     grid-template-columns:1.1fr .9fr;
@@ -135,9 +133,6 @@
     cursor:pointer;
 }
 
-
-/* ARCHIVE TOOLBAR */
-
 .archive-title {
     font-family:'Press Start 2P';
     font-size:15px;
@@ -196,8 +191,6 @@
     color:white;
 }
 
-/* CATEGORY FILTER */
-
 .categories {
     display:flex;
     gap:10px;
@@ -223,7 +216,6 @@
     color:white;
 }
 
-/* POST GRID */
 
 .posts {
     display:grid;
@@ -319,7 +311,6 @@
     font-size:9px;
 }
 
-/* LIST VIEW */
 
 .posts.list {
     grid-template-columns:1fr;
@@ -337,7 +328,6 @@
     border-right:2px solid var(--line);
 }
 
-/* EMPTY STATE */
 
 .empty {
     display:none;
@@ -353,7 +343,6 @@
     line-height:2;
 }
 
-/* BOTTOM BANNER */
 
 .bottom-banner {
     margin-top:75px;
