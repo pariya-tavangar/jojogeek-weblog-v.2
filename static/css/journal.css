@@ -34,7 +34,7 @@
 
 .archive-info div {
     padding:8px 0;
-    border-bottom:1px dashed var(--line);
+    border-bottom:1px dashed var(--shadow);
     font-size:19px;
 }
 
@@ -50,8 +50,8 @@
 
 .write-box {
     background: var(--paper);
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     margin-bottom: 45px;
 }
 
@@ -75,7 +75,7 @@
     width: 12px;
     height: 12px;
     background: #fffaf0;
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
 }
 
 .write-content {
@@ -96,7 +96,7 @@
     width: 100%;
     background: var(--bg);
     color: var(--ink);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 12px;
     outline: none;
     margin-bottom: 17px;
@@ -130,8 +130,8 @@
     color: #252b49;
     padding: 10px 15px;
     cursor: pointer;
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     transition: .15s;
 }
 
@@ -161,8 +161,8 @@
 
 .entry {
     background: var(--paper);
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     margin-bottom: 23px;
     display: grid;
     grid-template-columns: 90px 1fr;
@@ -171,7 +171,7 @@
 
 .entry:hover {
     transform: translateY(-3px);
-    box-shadow: 5px 6px 0 var(--line);
+    box-shadow: 5px 6px 0 var(--shadow);
 }
 
 .entry-date {
@@ -182,7 +182,7 @@
     align-items: center;
     justify-content: center;
     padding: 15px 8px;
-    border-right: 2px solid var(--line);
+    border-right: 2px solid var(--shadow);
 }
 
 .entry-date strong {
@@ -258,8 +258,8 @@
 
 .sidebar-box {
     background: var(--paper);
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     margin-bottom: 25px;
 }
 
@@ -304,13 +304,13 @@
 .calendar-grid .today {
     background: var(--blue);
     color: white;
-    border: 1px solid var(--line);
+    border: 1px solid var(--shadow);
 }
 
 .calendar-grid .has-entry {
     background: var(--pink);
     color: #252b49;
-    border: 1px solid var(--line);
+    border: 1px solid var(--shadow);
 }
 
 
@@ -322,7 +322,7 @@
 
 .mood-item {
     background: var(--bg);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding: 9px 3px;
     text-align: center;
     cursor: pointer;
@@ -337,7 +337,7 @@
 
 .mood-item.selected {
     background: var(--yellow);
-    outline: 2px solid var(--line);
+    outline: 2px solid var(--shadow);
 }
 
 
@@ -362,8 +362,8 @@
 .quote-box {
     background: #e9d39b;
     color: #252b49;
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     padding: 20px;
     transform: rotate(-1deg);
 }

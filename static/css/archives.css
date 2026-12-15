@@ -42,7 +42,7 @@
 
 .archive-info div {
     padding:8px 0;
-    border-bottom:1px dashed var(--line);
+    border-bottom:1px dashed var(--shadow);
     font-size:19px;
 }
 
@@ -53,8 +53,8 @@
     display:grid;
     grid-template-columns:1.1fr .9fr;
     background:var(--paper);
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
     margin-bottom:65px;
 }
 
@@ -79,7 +79,7 @@
     top:15px;
     left:15px;
     background:var(--yellow);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding:8px 12px;
 }
 
@@ -127,7 +127,7 @@
 
 
 .theme {
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     background:var(--yellow);
     padding:7px;
     cursor:pointer;
@@ -157,7 +157,7 @@
     flex:1;
     min-width:200px;
     background:var(--paper);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding:12px;
     color:var(--ink);
     outline:none;
@@ -166,7 +166,7 @@
 .category-select {
     background:var(--paper);
     color:var(--ink);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding:10px;
     outline:none;
     min-width:180px;
@@ -194,7 +194,7 @@
 .view-buttons button {
     background:var(--paper);
     color:var(--ink);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding:8px 12px;
 }
 
@@ -213,8 +213,8 @@
 .category {
     background:var(--paper);
     color:var(--ink);
-    border:2px solid var(--line);
-    box-shadow:2px 2px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:2px 2px 0 var(--shadow);
     padding:9px 13px;
     font-family:'Silkscreen';
     font-size:9px;
@@ -237,8 +237,8 @@
 
 .post-card {
     background:var(--paper);
-    border:2px solid var(--line);
-    box-shadow:4px 4px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:4px 4px 0 var(--shadow);
     overflow:hidden;
     transition:.2s;
     display:flex;
@@ -271,7 +271,7 @@
     left:10px;
     background:var(--paper);
     padding:6px 9px;
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     font-family:'Silkscreen';
     font-size:9px;
 }
@@ -308,7 +308,7 @@
     align-items:center;
     margin-top:auto;
     padding-top:15px;
-    border-top:1px dashed var(--line);
+    border-top:1px dashed var(--shadow);
 }
 
 .post-footer span {
@@ -337,7 +337,7 @@
     height:100%;
     min-height:170px;
     border-bottom:0;
-    border-right:2px solid var(--line);
+    border-right:2px solid var(--shadow);
 }
 
 
@@ -346,7 +346,7 @@
     padding:45px;
     text-align:center;
     background:var(--paper);
-    border:2px dashed var(--line);
+    border:2px dashed var(--shadow);
 }
 
 .empty h3 {
@@ -361,8 +361,8 @@
     padding:30px;
     background:var(--blue);
     color:white;
-    border:2px solid var(--line);
-    box-shadow:5px 5px 0 var(--line);
+    border:2px solid var(--shadow);
+    box-shadow:5px 5px 0 var(--shadow);
 }
 
 .bottom-banner h2 {
@@ -375,7 +375,7 @@
 
 .bottom-banner button {
     background:var(--yellow);
-    border:2px solid var(--line);
+    border:2px solid var(--shadow);
     padding:12px 18px;
     font-family:'Silkscreen';
     font-size:10px;
