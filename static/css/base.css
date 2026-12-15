@@ -52,6 +52,11 @@ header {
     border-bottom: 2px solid var(--ink);
     background: var(--paper);}
 
+.wrapper {
+    max-width: 1180px;
+    margin: auto;
+    padding: 45px 30px 80px;}
+
     
 .breadcrumb {
     display: flex;
