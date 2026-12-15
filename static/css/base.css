@@ -10,6 +10,7 @@
     --yellow: #f2d58a;
     --line: #292b50;
     --muted: #77758b;
+    --shadow:#16162b;
     --soft-shadow: 3px 3px 0 #292b50;
     --pixel: 'Press Start 2P', monospace;
     --silk: 'Silkscreen', monospace;
@@ -28,6 +29,7 @@
     --yellow: #c99d38;
     --line: #d2c9ec;
     --muted: #b6b2cf;
+    --shadow:#16162b;
     --soft-shadow: 3px 3px 0 #080b16;
 }
 
@@ -142,7 +144,7 @@ nav a:hover, nav a.active {
     border: 2px solid var(--ink);
     background: var(--paper);
     color: var(--ink);
-    box-shadow: var(--soft-shadow);
+    box-shadow: var(--shadow);
     font-size: 17px;
 }
 
@@ -154,8 +156,8 @@ nav a:hover, nav a.active {
 
 .pixel-btn.primary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -166,8 +168,8 @@ nav a:hover, nav a.active {
 
 .pixel-btn.secondary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -178,8 +180,8 @@ nav a:hover, nav a.active {
 
 .pixel-btn.tertiary {
     display: inline-block;
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 12px 17px;
     font-family: 'Silkscreen';
     font-size: 11px;
@@ -190,12 +192,12 @@ nav a:hover, nav a.active {
 
 .pixel-btn:hover {
     transform: translate(3px,3px);
-    box-shadow: 1px 1px 0 var(--line);
+    box-shadow: 1px 1px 0 var(--shadow);
 }
 
 footer {
     background: var(--paper);
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--shadow);
     padding: 30px 0;
     margin-top: 50px;
 }

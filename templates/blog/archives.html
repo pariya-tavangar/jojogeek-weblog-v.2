@@ -82,6 +82,15 @@
                 placeholder="⌕ Search the archives..."
             >
 
+            <select class="category-select" id="category" aria-label="Filter by category">
+                <option value="all">All files</option>
+                <option value="technology">Tech</option>
+                <option value="personal">Personal</option>
+                <option value="creativity">Creativity</option>
+                <option value="philosophy">Thoughts</option>
+                <option value="learning">Learning</option>
+            </select>
+
             <select class="sort" id="sort">
                 <option value="newest">Newest first</option>
                 <option value="oldest">Oldest first</option>
@@ -92,15 +101,6 @@
                 <button class="active" id="gridBtn">▦</button>
                 <button id="listBtn">☰</button>
             </div>
-        </div>
-
-        <div class="categories" id="categories">
-            <button class="category active" data-category="all">ALL FILES</button>
-            <button class="category" data-category="technology">TECH</button>
-            <button class="category" data-category="personal">PERSONAL</button>
-            <button class="category" data-category="creativity">CREATIVITY</button>
-            <button class="category" data-category="philosophy">THOUGHTS</button>
-            <button class="category" data-category="learning">LEARNING</button>
         </div>
 
         <div class="posts" id="posts">

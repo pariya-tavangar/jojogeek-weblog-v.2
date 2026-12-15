@@ -6,7 +6,6 @@
     margin-bottom: 45px;
 }
 
-
 .shell h1 {
     font-family: 'Press Start 2P';
     font-size: clamp(24px, 4vw, 43px);
@@ -38,8 +37,8 @@
 
 .scene {
     background: #b8c5ed;
-    border: 3px solid var(--line);
-    box-shadow: 6px 6px 0 var(--line);
+    border: 3px solid var(--shadow);
+    box-shadow: 6px 6px 0 var(--shadow);
     height: 280px;
     overflow: hidden;
     position: relative;
@@ -60,7 +59,7 @@
     bottom: 10px;
     left: 10px;
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 7px 10px;
     font-family: 'Silkscreen';
     font-size: 9px;
@@ -75,7 +74,7 @@
     gap: 12px;
     padding: 13px 18px;
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     margin-bottom: 55px;
     font-family: 'Silkscreen';
     font-size: 9px;
@@ -112,15 +111,15 @@
 
 .featured {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 5px 5px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
 }
 
 .featured-art {
     height: 260px;
     background: var(--purple);
     overflow: hidden;
-    border-bottom: 2px solid var(--line);
+    border-bottom: 2px solid var(--shadow);
     position: relative;
 }
 
@@ -137,7 +136,7 @@
     left: 12px;
     background: var(--yellow);
     padding: 8px;
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     font-family: 'Silkscreen';
     font-size: 9px;
 }
@@ -178,8 +177,8 @@
 
 .window {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .window-header {
@@ -202,7 +201,7 @@
 .window-content button {
     background: var(--yellow);
     color: var(--ink);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 7px 12px;
     font-size: 16px;
 }
@@ -211,7 +210,7 @@
     display: flex;
     gap: 12px;
     padding: 12px 0;
-    border-bottom: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--shadow);
 }
 
 .activity-icon { font-size: 23px; }
@@ -242,8 +241,8 @@
 
 .journal-card {
     background: var(--paper);
-    border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 20px;
     transition: .2s;
 }
@@ -273,8 +272,8 @@
     margin-top: 75px;
     padding: 30px;
     background: var(--pink);
-    border: 2px solid var(--line);
-    box-shadow: 5px 5px 0 var(--line);
+    border: 2px solid var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
     color: #292b50;
 }
 
@@ -292,7 +291,7 @@
 
 .inventory-items span {
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 2px solid var(--shadow);
     padding: 10px 14px;
     font-family: 'Silkscreen';
     font-size: 10px;
