@@ -382,8 +382,12 @@
 }
 
 @media(max-width:800px) {
-    .shell {flex-wrap: wrap;}
-    .archive-info {max-width: 100%; margin-top: 15px;}
+    .shell { flex-wrap: wrap; }
+    .archive-info {
+        flex-basis: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+    }
     .featured { grid-template-columns:1fr; }
     .featured-art { min-height:250px; }
     .posts { grid-template-columns:repeat(2,1fr); }
