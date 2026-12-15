@@ -3,6 +3,7 @@
     margin: auto;
     padding: 45px 30px 80px;}
 
+
 .shell {
     display: grid;
     grid-template-columns: 1.3fr .7fr;
@@ -314,7 +315,6 @@
 }
 
 @media(max-width: 650px) {
-    .wrapper { padding: 30px 17px; }
     .journal-grid { grid-template-columns: 1fr; }
     .status-bar { line-height: 2; }
 }
