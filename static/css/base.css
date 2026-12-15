@@ -11,6 +11,7 @@
     --line: #292b50;
     --shadow :#292b50 ;
     --muted: #77758b;
+    --shadow:#16162b;
     --soft-shadow: 3px 3px 0 #292b50;
     --pixel: 'Press Start 2P', monospace;
     --silk: 'Silkscreen', monospace;
@@ -30,6 +31,7 @@
     --line: #d2c9ec;
     --shadow:#14152e;
     --muted: #b6b2cf;
+    --shadow:#16162b;
     --soft-shadow: 3px 3px 0 #080b16;
 }
 
@@ -54,7 +56,12 @@ header {
     border-bottom: 2px solid var(--ink);
     background: var(--paper);}
 
+.wrapper {
+    max-width: 1180px;
+    margin: auto;
+    padding: 45px 30px 80px;}
 
+    
 .breadcrumb {
     display: flex;
     align-items: center;
@@ -139,7 +146,7 @@ nav a:hover, nav a.active {
     border: 2px solid var(--ink);
     background: var(--paper);
     color: var(--ink);
-    box-shadow: var(--soft-shadow);
+    box-shadow: var(--shadow);
     font-size: 17px;
 }
 
@@ -191,9 +198,9 @@ nav a:hover, nav a.active {
 
 footer {
     background: var(--paper);
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--shadow);
     padding: 30px 0;
-    margin-top: 90px;
+    margin-top: 50px;
 }
 
 .footer-inner {
@@ -210,10 +217,15 @@ footer {
 
 
 @media(max-width: 650px) {
-    .container { width: min(100% - 26px, 1120px); }
+    .wrapper { padding: 30px 17px; }
     .topbar { flex-wrap: wrap; padding: 15px 0; }
     nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
     nav a { font-size: 11px; }
     .logo-name { font-size: 10px; }
     .footer-inner { flex-direction: column; text-align: center; }
 }
+
+@media(max-width: 800px) {
+    .shell{ grid-template-columns: 1fr; gap: 30px; }
+}
+

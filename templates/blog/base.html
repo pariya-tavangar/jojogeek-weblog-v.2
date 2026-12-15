@@ -25,12 +25,32 @@
         </a>
 
         <nav>
-            <a href="{% url 'blog:home' %}" class="active">HOME</a>
-            <a href="{% url 'blog:archives' %}">BLOG</a>
-            <a href="{% url 'blog:journal' %}">JOURNAL</a>
-            <a href="{% url 'blog:categories' %}">CATEGORIES</a>
-            <a href="{% url 'blog:about' %}">ABOUT</a>
+            <a href="{% url 'blog:home' %}"
+            class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="{% url 'blog:archives' %}"
+            class="{% if request.resolver_match.url_name == 'archives' %}active{% endif %}">
+                Blog
+            </a>
+
+            <a href="{% url 'blog:journal' %}"
+            class="{% if request.resolver_match.url_name == 'journal' %}active{% endif %}">
+                Journal
+            </a>
+
+            <a href="{% url 'blog:categories' %}"
+            class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">
+                Categories
+            </a>
+            
+            <a href="{% url 'blog:about' %}"
+            class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                About
+            </a>
         </nav>
+
 
         <div class="header-actions">
             <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
