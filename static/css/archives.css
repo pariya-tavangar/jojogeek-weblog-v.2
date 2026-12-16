@@ -42,7 +42,7 @@
 
 .archive-info div {
     padding:8px 0;
-    border-bottom:1px dashed var(--shadow);
+    border-bottom:1px dashed var(--line);
     font-size:19px;
 }
 

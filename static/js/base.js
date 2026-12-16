@@ -31,3 +31,24 @@ const themeToggle = document.getElementById("themeToggle");
             applyTheme(current === "dark" ? "light" : "dark");
         });
     }
+
+// NAVIGATE TO TOP
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    const updateBackToTop = () => {
+        backToTop.classList.toggle("visible", window.scrollY > 360);
+    };
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+
+    backToTop.addEventListener("click", () => {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+    });
+}

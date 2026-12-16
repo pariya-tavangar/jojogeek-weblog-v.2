@@ -19,7 +19,7 @@
 }
 
 [data-theme="dark"] {
-    --bg: #202239;
+    --bg: #191a2b;
     --paper: #30334f;
     --ink: #f5f0e5;
     --blue: #8998ee;
@@ -36,6 +36,37 @@
 }
 
 * { box-sizing: border-box; }
+
+/* PIXEL SCROLLBAR */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue) var(--bg);
+}
+
+*::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-left: 2px solid var(--shadow);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--blue);
+    border: 3px solid var(--bg);
+    border-radius: 0;
+    box-shadow: inset -3px 0 0 var(--shadow);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+}
+
+*::-webkit-scrollbar-corner {
+    background: var(--bg);
+}
 
 body {
     margin: 0;
@@ -215,6 +246,54 @@ footer {
 .footer-inner strong { color: var(--blue); }
 .footer-inner a:hover { color: var(--blue); }
 
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--shadow);
+    background: var(--yellow);
+    color: var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
+    font-family: var(--pixel);
+    font-size: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.back-to-top span {
+    display: block;
+    transform: translateY(-1px);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--pink);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--shadow);
+}
+
+.back-to-top:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid var(--paper);
+    outline-offset: 3px;
+}
+
 
 @media(max-width: 650px) {
     .wrapper { padding: 30px 17px; }
@@ -223,6 +302,12 @@ footer {
     nav a { font-size: 11px; }
     .logo-name { font-size: 10px; }
     .footer-inner { flex-direction: column; text-align: center; }
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+    }
 }
 
 @media(max-width: 800px) {
