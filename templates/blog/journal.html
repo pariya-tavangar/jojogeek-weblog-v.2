@@ -6,30 +6,39 @@
 {% block nav_home_class %}active{% endblock %}
 {% block page_css %}
 <link rel="stylesheet" href="{% static 'css/journal.css' %}">
+
 {% endblock %}
 
 {% block content %}
 
-<main class="shell">
+<main class="wrapper">
 
-    <section class="intro">
-        <div class="eyebrow">ROOT / JOURNAL</div>
-        <h1>DEAR <span>DIARY.</span><br>IT'S ME AGAIN.</h1>
-        <p>
-            A little corner for days worth remembering,
-            thoughts worth keeping and feelings without a proper name.
-        </p>
-        <div class="intro-stamp">PRIVATE<br>ISH ✳</div>
-    </section>
+    <section class="shell">
+        <div>
+            <div class="breadcrumb">
+                ROOT / JOURNAL
+            </div>
 
-    <div class="status-bar">
-        <div class="status-left">
-            <span class="status-dot"></span>
-            <span>JOURNAL SYSTEM ONLINE</span>
+            <h1>
+                The <span>Journal</span><br>
+                Collection
+            </h1>
+
+            <p>
+                Welcome to the part of my brain that actually
+                made it onto paper. Ideas, experiments, observations
+                and occasional intellectual chaos.
+            </p>
         </div>
-        <span id="currentDate">LOADING DATE...</span>
-        <span>MOOD: <strong id="currentMood">UNDECIDED</strong></span>
-    </div>
+
+        <div class="archive-info">
+            <div>JOURNAL FILES: <strong id="totalPosts">06</strong></div>
+            <div>STATUS: <strong>OPEN</strong></div>
+            <div>ACCESS: <strong>PUBLIC</strong></div>
+            <div>CURRENT MOOD: <strong>CURIOUS ✦</strong></div>
+        </div>
+        
+    </section>
 
     <div class="journal-layout">
 

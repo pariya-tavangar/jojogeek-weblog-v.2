@@ -3,7 +3,7 @@ const posts = document.getElementById("posts");
 const cards = [...document.querySelectorAll(".post-card")];
 const search = document.getElementById("search");
 const sort = document.getElementById("sort");
-const categoryButtons = document.querySelectorAll(".category");
+const categorySelect = document.getElementById("category");
 
 let activeCategory = "all";
 
@@ -27,14 +27,9 @@ function updateArchive() {
         ? "block" : "none";
 }
 
-categoryButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        categoryButtons.forEach(b => b.classList.remove("active"));
-        button.classList.add("active");
-
-        activeCategory = button.dataset.category;
-        updateArchive();
-    });
+categorySelect.addEventListener("change", () => {
+    activeCategory = categorySelect.value;
+    updateArchive();
 });
 
 search.addEventListener("input", updateArchive);
