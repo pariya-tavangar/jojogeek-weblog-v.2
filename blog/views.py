@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Post, Category
+from .models import Post, Category, JournalEntry
 
 
 def home(request):
@@ -12,11 +12,13 @@ def home(request):
     ).order_by("-created_at", "-pk").first()
 
     posts = published.filter(is_featured=False)
+    entries = JournalEntry.objects.order_by("-entry_date", "-pk")[:3]
 
     return render(request, "blog/home.html", {
         "featured_post": featured_post,
-        "posts": posts,
+        "posts": posts,"entries": entries,
     })
+
 
 def archives(request):
     posts = Post.objects.filter(status=Post.Status.PUBLISHED)
@@ -40,3 +42,8 @@ def post_detail(request, slug):
         status=Post.Status.PUBLISHED,
     )
     return render(request, "blog/post_detail.html", {"post": post})
+
+
+def journal(request):
+    entries = JournalEntry.objects.all()
+    return render(request, "blog/journal.html", {"entries": entries})

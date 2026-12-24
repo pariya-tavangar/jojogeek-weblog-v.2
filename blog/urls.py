@@ -9,5 +9,5 @@ urlpatterns = [
     path("post/<slug:slug>/",views.post_detail,name="post_detail"),
     path('categories/', views.categories, name='categories'),
     # path('about/', views.about, name='about'),
-    # path('journal/', views.journal, name='journal'),
+    path('journal/', views.journal, name='journal'),
 ]

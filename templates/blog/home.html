@@ -160,33 +160,22 @@
             <small>FRAGMENTS OF MY LIFE & THOUGHTS</small>
         </div>
 
-        <div class="journal-grid">
+    
 
-            <a href="#" class="journal-card">
-                <div class="journal-icon">🌙</div>
-                <div class="meta">NOV 28 | PERSONAL</div>
-                <h3>Things I think about at 2 AM.</h3>
-                <p>Some thoughts refuse to sleep.</p>
-                <span class="read-more">OPEN FILE →</span>
-            </a>
-
-            <a href="#" class="journal-card">
-                <div class="journal-icon">🪴</div>
-                <div class="meta">NOV 24 | LIFE</div>
-                <h3>Learning to enjoy the little things.</h3>
-                <p>A small reminder to slow down.</p>
-                <span class="read-more">OPEN FILE →</span>
-            </a>
-
-            <a href="#" class="journal-card">
-                <div class="journal-icon">🖥️</div>
-                <div class="meta">NOV 19 | CREATIVE</div>
-                <h3>My endless list of projects.</h3>
-                <p>There are simply not enough hours.</p>
-                <span class="read-more">OPEN FILE →</span>
-            </a>
-
-        </div>
+<div class="journal-grid">
+    {% for entry in entries %}
+        <article class="journal-card">
+            <div class="journal-icon">🌙</div>
+            <div class="meta">
+                {{ entry.entry_date|date:"Y-m-d" }} | PERSONAL
+            </div>
+            <h3>{{ entry.title }}</h3>
+            <div class="journal-body">{{ entry.body|linebreaks }}</div>
+        </article>
+    {% empty %}
+        <p>No journal entries yet.</p>
+    {% endfor %}
+</div>
 
     </section>
 

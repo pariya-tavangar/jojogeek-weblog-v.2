@@ -35,7 +35,7 @@
                 Blog
             </a>
 
-            <a href=""
+            <a href="{% url 'blog:journal' %}"
             class="{% if request.resolver_match.url_name == 'journal' %}active{% endif %}">
                 Journal
             </a>
