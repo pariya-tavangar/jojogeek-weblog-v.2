@@ -1,21 +1,24 @@
 ﻿# JojoGeek Weblog
 
-A Django-based weblog prototype focused on its page layout, styling, and responsive frontend. The project is currently on the `beta` branch and is at the design-stage milestone: the page structure is in place, while the blog content backend is not yet implemented.
+A Django-based weblog with a custom archive, blog post, category, and journal experience. The project is currently on the `beta` branch and has moved beyond the original design-only stage: the core content models, admin workflows, and database-backed views are now implemented.
 
 ## Current status
 
 - Django project configuration and the `blog` app are present.
-- Six page routes are wired: home, archives, post detail, categories, about, and journal.
+- Database-backed `Category`, `Post`, and `JournalEntry` models are implemented, including post publishing status, featured posts, categories, cover images, timestamps, and slug URLs.
+- Admin registration is implemented for all three models, including post/category filters and user-scoped journal entry management.
+- The home, archives, post detail, categories, and journal views query the database and pass content into their templates.
+- The archives page now supports a featured post, post count, published-post listing, search, category filtering, sorting, grid/list switching, and a random-post interaction through `archives.js`.
 - Templates, CSS, and JavaScript are organized by page under `templates/blog`, `static/css`, and `static/js`.
-- The current views render templates without database-backed content.
-- `blog/models.py` and `blog/tests.py` contain only starter placeholders; there is no implemented post/category schema or project test coverage yet.
+- The current uncommitted change updates archive cards to display each post's slug as its file identifier (`FILE_<slug>`), replacing the hard-coded `FILE_001` label.
+- `blog/tests.py` still contains only the starter placeholder; automated coverage for models, views, and archive interactions has not yet been added.
 - SQLite is configured for local development. No deployment configuration is included.
-- Git working tree was clean when this status was documented.
+- The working tree currently has one modified file: `templates/blog/archives.html`.
 
 ## Project structure
 
 ```text
-blog/              Django app (views, URLs, admin, models placeholder)
+blog/              Django app (models, views, URLs, and admin)
 config/            Django project settings and ASGI/WSGI entry points
 static/css/        Page stylesheets
 static/js/         Page scripts
@@ -51,16 +54,15 @@ Open `http://127.0.0.1:8000/`. The admin is available at `/admin/` after creatin
 | --- | --- |
 | `/` | Home |
 | `/archives/` | Archives |
-| `/post/` | Post detail placeholder |
+| `/post/<slug>/` | Published post detail |
 | `/categories/` | Categories |
-| `/about/` | About |
 | `/journal/` | Journal |
 | `/admin/` | Django admin |
 
 ## Next implementation milestones
 
-1. Define blog content models and create migrations.
-2. Connect list/detail views to persisted content and add meaningful URL identifiers for individual posts.
-3. Add admin configuration for authoring and managing content.
-4. Add tests for routes, models, and rendered content.
+1. Add migrations and verify the current schema is reproducible from a fresh database.
+2. Add tests for models, admin behavior, routes, permissions, and rendered content.
+3. Finish wiring template links/buttons to slug-based post detail URLs and handle missing cover images/categories safely.
+4. Fix and validate archive metadata/filter values so they are derived from each post rather than hard-coded.
 5. Move development-only settings (including the secret key and `DEBUG`) out of source before deployment, then configure production static/media handling and allowed hosts.

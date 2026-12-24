@@ -4,12 +4,10 @@ from .models import Post, Category, JournalEntry
 
 def home(request):
     published = Post.objects.filter(
-        status=Post.Status.PUBLISHED
-    ).select_related("author", "category")
+        status=Post.Status.PUBLISHED).select_related("author", "category")
 
     featured_post = published.filter(
-        is_featured=True
-    ).order_by("-created_at", "-pk").first()
+        is_featured=True).order_by("-created_at", "-pk").first()
 
     posts = published.filter(is_featured=False)
     entries = JournalEntry.objects.order_by("-entry_date", "-pk")[:3]
@@ -22,14 +20,12 @@ def home(request):
 
 def archives(request):
     published = Post.objects.filter(
-        status=Post.Status.PUBLISHED
-    ).select_related("author", "category")
+        status=Post.Status.PUBLISHED).select_related("author", "category")
 
     total_posts = published.count()
 
     featured_post = published.filter(
-        is_featured=True
-    ).order_by("-created_at", "-pk").first()
+        is_featured=True).order_by("-created_at", "-pk").first()
 
     posts = published.order_by("-created_at", "-pk")
     if featured_post:
@@ -64,3 +60,5 @@ def post_detail(request, slug):
 def journal(request):
     entries = JournalEntry.objects.all()
     return render(request, "blog/journal.html", {"entries": entries})
+
+
