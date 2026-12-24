@@ -32,12 +32,12 @@
 
             <div class="shell-buttons">
                 <a href="{% url 'blog:archives' %}" class="pixel-btn primary">EXPLORE MORE ↗</a>
-                <a href="{% url 'blog:about' %}" class="pixel-btn secondary">MEET THE AUTHOR</a>
+                <a href="" class="pixel-btn secondary">MEET THE AUTHOR</a>
             </div>
         </div>
 
         <div class="scene">
-            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900"
+            <img src="../../static/img/banner.png"
                  alt="Dreamy green pixel-world inspiration">
             <div class="scene-caption">LOCATION: MY MIND</div>
         </div>
@@ -63,28 +63,26 @@
 
             <article class="featured">
 
+                {% if featured_post %}
                 <div class="featured-art">
-                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
-                         alt="Electronics and technology">
+                    {% if featured_post.cover_image %}
+                    <img src="{{ featured_post.cover_image.url }}" alt="">
+                    {% endif %}
                     <span class="art-tag">FEATURED POST ★</span>
                 </div>
 
                 <div class="featured-body">
-                    <div class="meta">01/12/2026 | TECHNOLOGY | 06 MIN</div>
+                    <div class="meta">{{ featured_post.created_at|date:"F j, Y" }} | {{featured_post.category.name}} | 06 MIN</div>
 
-                    <h2>Building things is my favorite form of thinking.</h2>
+                    <h2>{{ featured_post.title }}</h2>
 
                     <p>
-                        There's a special kind of magic in turning
-                        a random thought into something that actually
-                        exists. Even if it takes 47 tutorials,
-                        three existential crises and a questionable
-                        amount of coffee.
+                        {{ featured_post.excerpt }}
                     </p>
 
-                <a href="{% url 'blog:archives' %}" class="pixel-btn primary">START READING ↗</a>
+                <a href="" class="pixel-btn primary">START READING ↗</a>
                 </div>
-
+            {% endif %}
             </article>
         </div>
 
@@ -215,7 +213,7 @@
 
         <p>Still collecting experiences. Inventory is never full.</p>
 
-        <a href="{% url 'blog:about' %}" class="pixel-btn secondary">MORE ABOUT ME →</a>
+        <a href="" class="pixel-btn secondary">MORE ABOUT ME →</a>
 
     </section>
 
