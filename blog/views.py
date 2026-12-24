@@ -21,8 +21,25 @@ def home(request):
 
 
 def archives(request):
-    posts = Post.objects.filter(status=Post.Status.PUBLISHED)
-    return render(request, "blog/archives.html", {"posts": posts})
+    published = Post.objects.filter(
+        status=Post.Status.PUBLISHED
+    ).select_related("author", "category")
+
+    total_posts = published.count()
+
+    featured_post = published.filter(
+        is_featured=True
+    ).order_by("-created_at", "-pk").first()
+
+    posts = published.order_by("-created_at", "-pk")
+    if featured_post:
+        posts = posts.exclude(pk=featured_post.pk)
+
+    return render(request, "blog/archives.html", {
+        "featured_post": featured_post,
+        "posts": posts,
+        "total_posts": total_posts,
+    })
 
 
 def categories(request):

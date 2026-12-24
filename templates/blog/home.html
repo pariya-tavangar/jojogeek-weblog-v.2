@@ -162,20 +162,20 @@
 
     
 
-<div class="journal-grid">
-    {% for entry in entries %}
-        <article class="journal-card">
-            <div class="journal-icon">🌙</div>
-            <div class="meta">
-                {{ entry.entry_date|date:"Y-m-d" }} | PERSONAL
-            </div>
-            <h3>{{ entry.title }}</h3>
-            <div class="journal-body">{{ entry.body|linebreaks }}</div>
-        </article>
-    {% empty %}
-        <p>No journal entries yet.</p>
-    {% endfor %}
-</div>
+        <div class="journal-grid">
+            {% for entry in entries %}
+                <article class="journal-card">
+                    <div class="journal-icon">🌙</div>
+                    <div class="meta">
+                        {{ entry.entry_date|date:"Y-m-d" }} | PERSONAL
+                    </div>
+                    <h3>{{ entry.title }}</h3>
+                    <div class="journal-body">{{ entry.body|linebreaks }}</div>
+                </article>
+            {% empty %}
+                <p>No journal entries yet.</p>
+            {% endfor %}
+        </div>
 
     </section>
 

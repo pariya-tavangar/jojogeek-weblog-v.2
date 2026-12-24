@@ -71,8 +71,8 @@ listBtn.addEventListener("click", () => {
 });
 
 // COUNT
-document.getElementById("totalPosts").textContent =
-    String(cards.length).padStart(2, "0");
+// document.getElementById("totalPosts").textContent =
+//     String(cards.length).padStart(2, "0");
 
 // RANDOM ARTICLE
 document.getElementById("randomPost").addEventListener("click", () => {

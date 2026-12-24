@@ -102,10 +102,11 @@
     line-height:1.5;
 }
 
+
 .meta {
-    font-family:'Silkscreen';
-    font-size:9px;
-    color:var(--muted);
+    font-family: 'Silkscreen';
+    font-size: 12px;
+    color: var(--darkpink);
 }
 
 
